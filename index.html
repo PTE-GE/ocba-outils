@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-cwtCwi0M6+njQZWF8TH2c11WeFvyJrqMrDD5KVa+qyg=' 'sha256-4Z4mWVD8/ecVaAzA1aqQHhslsTDb4seBQa3HOIs2DHE=' 'sha256-wcytUdZFJXnxsizoKhn5kCEf7MpqLmtyTf0T0KKfUCU=' 'sha256-UUiI/4huYlfrewigXylxrk06b2sUllb+0XKiugUN3xI=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-wOBs4+u0ZiabU3fF2mB1biYF+WyTqlxyzz1MUMH6zsk=' 'sha256-ENyVHYKOmi8ep9RbCu/vc29fgEqRKVkOWD6dCYCRbnQ=' 'sha256-VK8qsYl6W9XZW6fM5q4DnIBPUwFUQfQXQx2/vpCY7IE=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-cwtCwi0M6+njQZWF8TH2c11WeFvyJrqMrDD5KVa+qyg=' 'sha256-HGTrkT3u06Olol2c9XFzi4SlXoZUTYDDcaX8vh59spM=' 'sha256-wcytUdZFJXnxsizoKhn5kCEf7MpqLmtyTf0T0KKfUCU=' 'sha256-UUiI/4huYlfrewigXylxrk06b2sUllb+0XKiugUN3xI=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-SGUiiNwihQOK+ufalLUbUVia6kEvqa61BC7X9hH95c0=' 'sha256-ENyVHYKOmi8ep9RbCu/vc29fgEqRKVkOWD6dCYCRbnQ=' 'sha256-VK8qsYl6W9XZW6fM5q4DnIBPUwFUQfQXQx2/vpCY7IE=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- <PTE-VUE prio:tete> -->
 <style id="css-vue-prio-jetons">
 :root{
@@ -3096,6 +3096,7 @@ var PTE_COMMUN = (function () {
      plus ancienne des vingt sort ; l'historique complet est dans 00_Contexte/Versioning_PTE.md,
      ce que dit le pied de la fenêtre. Une entrée ne sort qu'une fois écrite dans ce journal. */
   var VERSIONS = [
+    {"date": "20.11.2026", "objet": "priorisation", "version": "v2.59", "titre": "Montants : repli sur Estim PTE", "points": ["Avec Estim ImmOBA, un sous-site sans montant ImmOBA prend son Estim PTE s’il en a un (règle du 16.11.2026) ; le montant est marqué « PTE » dans les tableaux, la fiche et l’export.", "Classeur du 18.11 : 47 montants repris ; sous-sites classés à au moins un objectif 264 → 292 ; sous-sites avec CECB+ sans contribution chiffrée 54 → 26."]},
     {"date": "19.11.2026", "objet": "priorisation", "version": "v2.58", "titre": "Durée de vie : 25 ans par défaut", "points": ["La durée de vie retenue pour le coût de l’unité gagnée passe de 40 à 25 ans par défaut (décision du chef de projet PTE).", "Un réglage enregistré à 40 ans avant ce lot passe à 25 ; une durée choisie ensuite et les durées par objectif sont gardées.", "L’ordre des classements, les scénarios et les rangs de franchissement ne changent pas ; le coût affiché par unité gagnée est multiplié par 1,6."]},
     {"date": "19.11.2026", "objet": "simulation", "version": "v3.30", "titre": "Durée de vie : 25 ans", "points": ["Coût du kWh économisé calculé sur 25 ans (au lieu de 40), comme Prioriser."]},
     {"date": "19.11.2026", "objet": "revue", "version": "v0.76", "titre": "Allègement : mode revue retiré ; Partager ; Délais", "points": ["Mode revue retiré ; « Performance coût et planning » devient « Cohérence coût et planning ».", "Organigramme : libellés courts communs aux projets et aux lignes XXXX (détail au survol) ; coche « nécessaire » épaissie, sablier « à temporiser » en vert.", "Délais : la fin ré-estimée compte comme un jalon, plus de glissement depuis la fin initiale. Dépenses : orange de 5 à 10 % de dépassement, rouge au-delà de 10 % (avant 15 %).", "« À compléter » : diagnostic polluants retiré (simple information) ; bouton Partager : fichier CSV joint et court message d’instructions (Outlook ou Mail)."]},
@@ -3115,7 +3116,6 @@ var PTE_COMMUN = (function () {
     {"date": "16.11.2026", "objet": "accueil", "version": "v1.39", "titre": "Organigramme : apport des interventions identifiées", "points": ["Suivre › Organigramme : chaque ligne « XXXX » porte un losange qui dit son apport aux objectifs 2030 (voir la légende)."]},
     {"date": "16.11.2026", "objet": "revue", "version": "v0.71", "titre": "Organigramme : apport des « XXXX » aux objectifs 2030", "points": ["Chaque intervention identifiée sans projet (« XXXX ») porte un losange : plein, nécessaire à l’objectif 2030 ; cerclé, objectif hors de portée, chaque gain compte ; terracotta, au-delà de l’objectif, jusqu’à 20 % de l’écart en plus ; gris, rien de cela.", "Par défaut, sans case à cocher ; la légende et l’info-bulle de la ligne donnent l’objectif, le gain et le rang.", "Source : classement et reste à faire publiés par Prioriser. Objectifs par lot : enveloppe → chaleur ; chaufferie → CO₂ et chaleur renouvelable ; technique → chaleur et électricité ; lumière → électricité ; eau → eau ; PV → photovoltaïque.", "Dans un sous-site, les « XXXX » se rangent après les projets, dans l’ordre de leur apport."]},
     {"date": "14.11.2026", "objet": "accueil", "version": "v1.38", "titre": "Une seule page : Prioriser sans cadre, fonds de carte au choix", "points": ["Prioriser fait partie de la page, comme Suivre et la simulation : plus aucun cadre ; les anciennes adresses des outils renvoient à la page unique, sur la même vue et le même sous-site.", "Classement au dépôt, trajectoire du tableau de bord et fenêtre « Estimer les gains » : calculés par la page elle-même, sans second chargement ; un seul pied de page.", "Cartes : sept fonds au choix (Esri gris, plan des rues, topographique et images aériennes ; swisstopo carte nationale et SWISSIMAGE ; OpenTopoMap), le même choix dans Prioriser et dans Suivre.", "Sécurité : la saisie du programme (jalons, décisions) demande un compte du serveur au rôle consolidateur, le mode « #consolidateur » ne sert plus qu’aux fichiers ; mot de passe de 12 caractères au moins ; la page ne s’affiche plus dans le cadre d’un autre site."]},
-    {"date": "14.11.2026", "objet": "revue", "version": "v0.70", "titre": "Carte des phases SIA : fond de carte au choix", "points": ["Planning, carte des phases SIA : fond de carte au choix parmi sept, le même que dans Prioriser.", "Liens vers Prioriser et la simulation : ouverts dans la page, sans rechargement.", "Méthode (panneau « ? ») : largeur, taille du texte et marges prévues enfin appliquées."]},
   ];
   /* 16.11.2026 (chef de projet PTE) : noms des vues de la page unique ; le Trombinoscope, projet indépendant, sort de cet historique */
   var OBJETS_VER = { accueil: 'Tableau de bord', priorisation: 'Prioriser', simulation: 'Simulation',
@@ -4593,8 +4593,16 @@ var PTE_COMMUN = (function () {
     var f0 = g.versions[0].fiche;
     return { cle: g.cle, rubrique: 'note', site: f0.site, nom: f0.nom, texte: t, auteur: par, modifie: maintenant() };
   }
+  /* 22.11.2026 : champ modifiable à la main, par rubrique (notes : le texte ; ajustements : le motif) */
+  var CHAMP_EDIT = { note: 'texte', ajustement: 'motif' };
   function resultatConsolidation(K, par) {
     return K.groupes.map(function (g) {
+      if (g.choix === 'edit') {
+        var b = null; g.versions.forEach(function (v) { if (!b && !v.fiche.supprimer) b = v; });
+        var o = Object.assign({}, b.fiche, { excel: false });
+        if (txt(g.edit).trim()) { o[CHAMP_EDIT[g.rubrique]] = g.edit; o.auteur = par; o.modifie = maintenant(); }
+        return o;
+      }
       if (g.choix === 'fusion') return fusionnerNotes(g, par);
       if (g.choix === 'suppr') return Object.assign({}, g.versions[0].fiche, { supprimer: true });
       var f = g.versions[g.choix || 0].fiche;
@@ -4641,28 +4649,46 @@ var PTE_COMMUN = (function () {
     }).join('') + '</div>';
     if (erreurs.length) h += '<div style="margin:0 0 10px;padding:8px 10px;border-left:3px solid ' + c.rouge + ';background:' + c.ligne + '"><b>Fichiers non lus</b><ul style="margin:4px 0 0;padding-left:18px">' + erreurs.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
     h += '<p style="margin:0 0 10px"><b>' + K.groupes.length + '</b> saisie(s) au total · <b style="color:' + (nbC ? c.orange : c.vert) + '">' + nbC + ' en désaccord</b> à trancher · ' + (K.groupes.length - nbC) + ' concordante(s), reprises telles quelles.</p>';
+    if (K.reprises) h += '<p style="margin:0 0 6px;padding:6px 10px;border-left:3px solid ' + c.vert + ';background:' + c.ligne + '"><b>' + K.reprises + '</b> choix repris de la référence déjà publiée' + (K.nouveaux ? ' · <b style="color:' + c.orange + '">' + K.nouveaux + '</b> à retrancher : une version est arrivée depuis la publication (la plus récente est retenue par défaut)' : '') + '.</p>';
     if (nbC) h += '<p style="margin:0 0 6px;color:' + c.doux + '">Par défaut, la version la plus récente est retenue. Pour une note, « Réunir les textes » garde toutes les versions, signées.</p>';
     K.groupes.forEach(function (g, gi) {
       if (!g.conflit) return;
       h += '<fieldset style="border:1px solid ' + c.trait + ';border-radius:8px;margin:0 0 10px;padding:8px 12px"><legend style="padding:0 6px"><b>' + RUBRIQUES[g.rubrique] + '</b> · ' + esc(g.etiquette) + '</legend>';
       g.versions.forEach(function (v, vi) {
-        h += '<label style="display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed ' + c.trait + '"><input type="radio" name="g' + gi + '" value="' + vi + '"' + (vi === 0 ? ' checked' : '') + '>' +
+        h += '<label style="display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed ' + c.trait + '"><input type="radio" name="g' + gi + '" value="' + vi + '"' + (g.choix === vi ? ' checked' : '') + '>' +
           '<span style="flex:1"><span style="white-space:pre-wrap">' + esc(apercu(v.fiche)) + '</span>' +
           '<span style="display:block;color:' + c.doux + ';font-size:11.5px">' + esc(v.fiche.auteur || 'auteur inconnu') + (v.fiche.modifie ? ', ' + esc(dateLisible(v.fiche.modifie)) : ', date inconnue') +
           (v.fiche.excel ? ' · modifiée dans Excel' : '') + ' — ' + esc(v.sources.join(' ; ')) + '</span></span></label>';
       });
+      var chEd = CHAMP_EDIT[g.rubrique], baseEd = null;
+      g.versions.forEach(function (v) { if (!baseEd && !v.fiche.supprimer) baseEd = v; });
+      if (chEd && baseEd) {
+        if (g.edit == null) g.edit = txt(baseEd.fiche[chEd]);
+        h += '<label style="display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed ' + c.trait + '"><input type="radio" name="g' + gi + '" value="edit"' + (g.choix === 'edit' ? ' checked' : '') + '>' +
+          '<span style="flex:1">' + (chEd === 'motif' ? 'Motif modifié ici' : 'Version modifiée ici') + ' <span style="color:' + c.doux + ';font-size:11.5px">(signée de votre nom)</span>' +
+          '<textarea data-edit="' + gi + '" rows="3" style="display:block;font:inherit;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border:1px solid ' + c.trait + ';border-radius:6px;background:' + c.fond + ';color:' + c.encre + '">' + esc(g.edit) + '</textarea></span></label>';
+      }
       if (g.rubrique === 'note' && g.versions.filter(function (v) { return !v.fiche.supprimer; }).length > 1)
-        h += '<label style="display:flex;gap:8px;padding:5px 0"><input type="radio" name="g' + gi + '" value="fusion"> <span>Réunir les textes (chaque version précédée de son auteur)</span></label>';
+        h += '<label style="display:flex;gap:8px;padding:5px 0"><input type="radio" name="g' + gi + '" value="fusion"' + (g.choix === 'fusion' ? ' checked' : '') + '> <span>Réunir les textes (chaque version précédée de son auteur)</span></label>';
       if (!g.versions.some(function (v) { return v.fiche.supprimer; }))
-        h += '<label style="display:flex;gap:8px;padding:5px 0"><input type="radio" name="g' + gi + '" value="suppr"> <span>Supprimer cette saisie partout</span></label>';
+        h += '<label style="display:flex;gap:8px;padding:5px 0"><input type="radio" name="g' + gi + '" value="suppr"' + (g.choix === 'suppr' ? ' checked' : '') + '> <span>Supprimer cette saisie partout</span></label>';
       h += '</fieldset>';
     });
+    var conc = K.groupes.filter(function (g) { return !g.conflit; });
+    if (conc.length) h += '<details style="margin:8px 0 0"><summary style="cursor:pointer;color:' + c.doux + '">Voir les ' + conc.length + ' saisies concordantes (reprises telles quelles)</summary>' + conc.map(function (g) {
+      return '<div style="padding:4px 0;border-bottom:1px dashed ' + c.trait + '"><b>' + RUBRIQUES[g.rubrique] + '</b> · ' + esc(g.etiquette) + '<span style="display:block;white-space:pre-wrap;color:' + c.doux + ';font-size:12.5px">' + esc(apercu(g.versions[0].fiche)) + '</span></div>';
+    }).join('') + '</details>';
     h += '<label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-x="appliquer" checked> Appliquer aussi la version consolidée dans ce navigateur (avec aperçu et sauvegarde)</label>';
     W.corps.innerHTML = h;
     W.corps.addEventListener('change', function (e) {
       var n = e.target.name; if (!n || n.charAt(0) !== 'g') return;
       var g = K.groupes[+n.slice(1)], v = e.target.value;
-      g.choix = (v === 'fusion' || v === 'suppr') ? v : +v;
+      g.choix = (v === 'fusion' || v === 'suppr' || v === 'edit') ? v : +v;
+    });
+    W.corps.addEventListener('input', function (e) {
+      var t = e.target; if (!t.getAttribute || t.getAttribute('data-edit') == null) return;
+      var gi = +t.getAttribute('data-edit'), g = K.groupes[gi]; g.edit = t.value; g.choix = 'edit';
+      var r = W.corps.querySelector('input[name="g' + gi + '"][value="edit"]'); if (r) r.checked = true;
     });
     W.pied.innerHTML = '';
     bouton(W, 'Fermer', false, function () { W.fermer(); });
@@ -4918,10 +4944,47 @@ var PTE_COMMUN = (function () {
     }
     return page(1);
   }
+  /* 22.11.2026 : limite de débit du serveur (PocketBase : 300 requêtes par 10 s, chaque requête d'un lot compte). Les lots sont espacés
+     pour rester sous 280 par fenêtre de 10,5 s ; un lot refusé pour débit (429, rien n'est écrit) est renvoyé après une pause, 3 fois au plus. */
+  var LOTS_ENVOYES = [], FENETRE_DEBIT = 10500, PLAFOND_DEBIT = 280;
+  function attendreDebit(n) {
+    var now = Date.now(); LOTS_ENVOYES = LOTS_ENVOYES.filter(function (x) { return now - x.t < FENETRE_DEBIT; });
+    var tot = LOTS_ENVOYES.reduce(function (a, x) { return a + x.n; }, 0), trop = tot + n - PLAFOND_DEBIT;
+    if (trop <= 0) return Promise.resolve();
+    var cum = 0, t0 = now; for (var i = 0; i < LOTS_ENVOYES.length; i++) { cum += LOTS_ENVOYES[i].n; if (cum >= trop) { t0 = LOTS_ENVOYES[i].t; break; } }
+    return new Promise(function (ok) { setTimeout(ok, Math.max(t0 + FENETRE_DEBIT - now, 0) + 50); });
+  }
+  function refusDebit(e) {
+    var R = e && e.data && e.data.data && e.data.data.requests;
+    return !!(e && e.status === 429) || (!!R && typeof R === 'object' && Object.keys(R).some(function (k) { return R[k] && R[k].response && R[k].response.status === 429; }));
+  }
+  function envoyerLot(lot, essai) {
+    return attendreDebit(lot.length).then(function () {
+      LOTS_ENVOYES.push({ t: Date.now(), n: lot.length });
+      return api('POST', '/api/batch', { requests: lot });
+    }).catch(function (e) {
+      if (refusDebit(e) && essai < 3) return new Promise(function (ok) { setTimeout(ok, FENETRE_DEBIT); }).then(function () { return envoyerLot(lot, essai + 1); });
+      throw e;
+    });
+  }
   function parLots(requetes, taille) {
-    var lots = [], faites = 0; for (var i = 0; i < requetes.length; i += taille) lots.push(requetes.slice(i, i + taille));
-    return lots.reduce(function (p, lot) { return p.then(function () { return api('POST', '/api/batch', { requests: lot }).then(function () { faites += lot.length; }); }); }, Promise.resolve())
-      .then(function () { return requetes.length; }, function (e) { e.ecrites = faites; e.total = requetes.length; throw e; });
+    var lots = [], faites = 0, courant = null; for (var i = 0; i < requetes.length; i += taille) lots.push(requetes.slice(i, i + taille));
+    return lots.reduce(function (p, lot) { return p.then(function () { courant = lot; return envoyerLot(lot, 0).then(function () { faites += lot.length; }); }); }, Promise.resolve())
+      .then(function () { return requetes.length; }, function (e) {
+        e.ecrites = faites; e.total = requetes.length;
+        /* 22.11.2026 : le serveur dit quelle fiche du lot et quel champ il refuse ; le message d'erreur le reprend (il se limitait à « lot refusé »). */
+        try {
+          var R = e && e.data && e.data.data && e.data.data.requests;
+          if (R && typeof R === 'object' && courant) {
+            var det = Object.keys(R).map(function (k) {
+              var b = courant[k] && courant[k].body, d = R[k] && R[k].response, ch = d && d.data && typeof d.data === 'object' ? Object.keys(d.data).map(function (c) { return c + ' : ' + ((d.data[c] && (d.data[c].message || d.data[c].code)) || ''); }).join(' ; ') : '';
+              return 'fiche « ' + (b && b.cle ? b.cle : '?') + ' » (n° ' + (faites + (+k) + 1) + ')' + (ch ? ' — ' + ch : (d && d.message ? ' — ' + d.message : ''));
+            }).join(' ; ');
+            if (det) e.message = e.message + ' [' + det + ']';
+          }
+        } catch (x) {}
+        throw e;
+      });
   }
   function isoServeur(d) { return d ? txt(d).replace(' ', 'T') : ''; }
   function ficheVersServeur(f) {
@@ -4976,15 +5039,17 @@ var PTE_COMMUN = (function () {
     }, parLots(autres, taille).then(function (na) { n += na; })).then(function () { return { n: n, refus: refus, avert: avert.join(' ') }; });
   }
   /* Envoie les saisies de ce navigateur comme « ma version » ; une saisie retirée ici est marquée supprimée. */
-  function envoyerSaisies() {
+  function envoyerSaisies(opts) {
+    var excl = (opts && opts.exclure) || {};
     var s = session(); if (!s) return Promise.reject(new Error('connexion nécessaire'));
     var u = s.user, conso = u.role === 'consolidateur';
     var locales = lireFiches().filter(function (f) { return conso || !saisieProgramme(f.rubrique, f.niveau); });   /* programme : consolidateurs seulement */
     return toutLire('saisies', 'auteur = "' + u.id + '"').then(function (miennes) {
       var surServeur = {}; miennes.forEach(function (r) { surServeur[r.cle] = r; });
-      var req = [], ici = {}, n = { envoyees: 0, retirees: 0 };
+      var req = [], ici = {}, n = { envoyees: 0, retirees: 0, exclues: 0 };
       locales.forEach(function (f) {
         ici[f.cle] = 1;
+        if (excl[f.cle]) { n.exclues++; return; }
         var emp = hash(contenu(f)), r = surServeur[f.cle];
         if (r && r.empreinte === emp && !r.supprime) return;
         n.envoyees++;
@@ -4995,6 +5060,7 @@ var PTE_COMMUN = (function () {
       miennes.forEach(function (r) {
         if (ici[r.cle] || r.supprime) return;
         if (!conso && saisieProgramme(r.rubrique, r.fiche && r.fiche.niveau)) return;   /* copie du programme laissée par une version antérieure : ni renvoyée, ni retirée */
+        if (excl[r.cle]) { n.exclues++; return; }
         n.retirees++;
         req.push({ method: 'PATCH', url: '/api/collections/saisies/records/' + r.id, body: { supprime: true, modifie: maintenant(), rubrique: r.rubrique } });
       });
@@ -5164,10 +5230,78 @@ var PTE_COMMUN = (function () {
       });
     });
   }
+  /* 22.11.2026 : relecture avant l'envoi. Ce qui diffère du serveur (nouvelles, modifiées, retirées) est listé ; chaque saisie peut être
+     décochée (elle reste ici, non envoyée) ; le texte d'une note et le motif d'un ajustement se corrigent sur place (écrits aussi dans ce navigateur). */
+  function enAttenteEnvoi() {
+    var s = session(); if (!s) return Promise.reject(new Error('connexion nécessaire'));
+    var u = s.user, conso = u.role === 'consolidateur';
+    var locales = lireFiches().filter(function (f) { return conso || !saisieProgramme(f.rubrique, f.niveau); });
+    return toutLire('saisies', 'auteur = "' + u.id + '"').then(function (miennes) {
+      var surServeur = {}, ici = {}, items = [];
+      miennes.forEach(function (r) { surServeur[r.cle] = r; });
+      locales.forEach(function (f) {
+        ici[f.cle] = 1;
+        var r = surServeur[f.cle], vivante = !!(r && !r.supprime);
+        if (vivante && r.empreinte === hash(contenu(f))) return;
+        items.push({ type: vivante ? 'modifiée' : 'nouvelle', f: f, avant: vivante ? ficheDepuisServeur(r) : null });
+      });
+      miennes.forEach(function (r) {
+        if (ici[r.cle] || r.supprime) return;
+        if (!conso && saisieProgramme(r.rubrique, r.fiche && r.fiche.niveau)) return;
+        items.push({ type: 'retirée', f: ficheDepuisServeur(r) || { cle: r.cle, rubrique: r.rubrique, site: r.site }, avant: null });
+      });
+      return items;
+    });
+  }
+  function ouvrirEnvoi(items, fin) {
+    var W = fenetre('pte-envoi', 'Envoyer mes saisies au serveur', 980), c = W.c, fait = false;
+    W.surFermer = function () { if (!fait) fin(null); };
+    var ordre = { 'nouvelle': 0, 'modifiée': 1, 'retirée': 2 }, TYPES = { 'nouvelle': c.vert, 'modifiée': c.orange, 'retirée': c.rouge };
+    var idx = items.map(function (it, i) { return i; }).sort(function (a, b) { return (ordre[items[a].type] - ordre[items[b].type]) || (items[a].f.rubrique < items[b].f.rubrique ? -1 : items[a].f.rubrique > items[b].f.rubrique ? 1 : 0) || (etiquette(items[a].f) < etiquette(items[b].f) ? -1 : 1); });
+    var nb = { 'nouvelle': 0, 'modifiée': 0, 'retirée': 0 }; items.forEach(function (it) { nb[it.type]++; });
+    var h = '<p style="margin:0 0 8px">' + puce(c, '<b>' + nb['nouvelle'] + '</b> nouvelle(s)', c.vert) + puce(c, '<b>' + nb['modifiée'] + '</b> modifiée(s)', c.orange) + puce(c, '<b>' + nb['retirée'] + '</b> retirée(s)', c.rouge) + '</p>' +
+      '<p style="margin:0 0 10px;color:' + c.doux + '">Relisez avant d’envoyer. Décochez une saisie pour la garder ici sans l’envoyer. Le texte d’une note et le motif d’un ajustement se corrigent directement (le changement est aussi écrit dans ce navigateur).</p>';
+    idx.forEach(function (i) {
+      var it = items[i], f = it.f, ch = CHAMP_EDIT[f.rubrique], lignes = ch ? Math.min(8, Math.max(2, txt(f[ch]).split('\n').length + 1)) : 0;
+      h += '<fieldset style="border:1px solid ' + c.trait + ';border-radius:8px;margin:0 0 10px;padding:8px 12px"><legend style="padding:0 6px"><label style="cursor:pointer"><input type="checkbox" data-i="' + i + '" checked> <b>' + (RUBRIQUES[f.rubrique] || esc(f.rubrique)) + '</b> · ' + esc(etiquette(f)) + '</label> ' +
+        '<span style="font-size:12px;color:' + TYPES[it.type] + '">' + it.type + '</span></legend>';
+      if (it.type === 'retirée') h += '<div style="white-space:pre-wrap;color:' + c.doux + '">Sera retirée du serveur (supprimée ici) : ' + esc(apercu(f)) + '</div>';
+      else if (ch) h += (f.rubrique === 'ajustement' ? '<div style="margin:0 0 4px;color:' + c.doux + '">Niveau : ' + esc(libAjust(f.niveau)) + ' — motif :</div>' : '') +
+        '<textarea data-e="' + i + '" rows="' + lignes + '" style="display:block;font:inherit;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid ' + c.trait + ';border-radius:6px;background:' + c.fond + ';color:' + c.encre + '">' + esc(txt(f[ch])) + '</textarea>';
+      else h += '<div style="white-space:pre-wrap">' + esc(apercu(f)) + '</div>';
+      if (it.avant && it.type === 'modifiée') h += '<div style="margin-top:4px;white-space:pre-wrap;color:' + c.doux + ';font-size:12px">Version actuelle du serveur : ' + esc(apercu(it.avant)) + '</div>';
+      h += '</fieldset>';
+    });
+    W.corps.innerHTML = h;
+    W.pied.innerHTML = '';
+    bouton(W, 'Fermer', false, function () { W.fermer(); });
+    var bEnv = bouton(W, 'Envoyer', true, function () {
+      var excl = {}, ecrire = [], vide = 0;
+      items.forEach(function (it, i) {
+        var cb = W.corps.querySelector('input[data-i="' + i + '"]');
+        if (cb && !cb.checked) { excl[it.f.cle] = 1; return; }
+        var ch = CHAMP_EDIT[it.f.rubrique], ta = W.corps.querySelector('textarea[data-e="' + i + '"]');
+        if (ch && ta && it.type !== 'retirée' && ta.value !== txt(it.f[ch])) {
+          if (!ta.value.trim()) { vide++; return; }
+          var f2 = Object.assign({}, it.f); f2[ch] = ta.value; f2.auteur = utilisateur() || f2.auteur; f2.modifie = maintenant(); ecrire.push(f2);
+        }
+      });
+      if (vide) { montrerErreur('Texte vide', vide + ' saisie(s) modifiée(s) sont vides : remettez un texte, ou décochez-les (pour supprimer une saisie, passez par l’outil).'); return; }
+      bEnv.disabled = true; bEnv.textContent = 'Envoi…';
+      if (ecrire.length) ecrireFiches(ecrire, []);
+      envoyerSaisies({ exclure: excl }).then(function (n) { fait = true; W.surFermer = null; W.fermer(); fin(n); })
+        .catch(function (e) { bEnv.disabled = false; compter(); montrerErreur('Envoi impossible', e.message); });
+    });
+    function compter() { var k = W.corps.querySelectorAll('input[data-i]:checked').length; bEnv.textContent = k ? 'Envoyer ' + k + ' saisie' + (k > 1 ? 's' : '') : 'Rien de coché'; bEnv.disabled = !k; }
+    W.corps.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-i') != null) compter(); });
+    compter();
+  }
   function envoyerSaisiesUI(fin) {
     avecSession(function () {
-      envoyerSaisies().then(function (n) { if (fin) fin(n); })
-        .catch(function (e) { montrerErreur('Envoi impossible', e.message); if (fin) fin(null); });
+      enAttenteEnvoi().then(function (items) {
+        if (!items.length) return envoyerSaisies().then(function (n) { if (fin) fin(n); });
+        ouvrirEnvoi(items, function (n) { if (fin) fin(n); });
+      }).catch(function (e) { montrerErreur('Envoi impossible', e.message); if (fin) fin(null); });
     }, fin);
   }
   function recevoirReferenceUI(fin) {
@@ -5176,14 +5310,38 @@ var PTE_COMMUN = (function () {
         .catch(function (e) { montrerErreur('Réception impossible', e.message); if (fin) fin(null); });
     }, fin);
   }
+  /* 22.11.2026 : la consolidation repart des versions des auteurs, qui n'ont pas changé : les choix déjà publiés dans la référence sont
+     repris d'office. Un groupe est repris seulement si toutes ses versions actuelles figurent dans « vues » de la référence (rien de nouveau
+     depuis la publication) et si le choix publié se retrouve : version retenue (empreinte), suppression, ou notes réunies. Sinon : choix par défaut. */
+  function reprendreReference(K, refs) {
+    var par = {}; (refs || []).forEach(function (r) { par[r.cle] = r; });
+    K.reprises = 0; K.nouveaux = 0;
+    K.groupes.forEach(function (g) {
+      if (!g.conflit) return;
+      var r = par[g.cle]; if (!r) return;
+      var vues = Array.isArray(r.vues) ? r.vues : [];
+      if (!g.versions.every(function (v) { return vues.indexOf(hash(contenu(v.fiche))) >= 0; })) { K.nouveaux++; return; }
+      var choix = null;
+      if (r.supprime) { g.versions.forEach(function (v, i) { if (choix === null && v.fiche.supprimer) choix = i; }); if (choix === null) choix = 'suppr'; }
+      else {
+        g.versions.forEach(function (v, i) { if (choix === null && !v.fiche.supprimer && hash(contenu(v.fiche)) === r.empreinte) choix = i; });
+        if (choix === null && g.rubrique === 'note') { var f = ficheDepuisServeur(r); if (f && txt(fusionnerNotes(g, '').texte) === txt(f.texte)) choix = 'fusion'; }
+      }
+      if (choix === null) return;
+      g.choix = choix; K.reprises++;
+    });
+    return K;
+  }
   /* consolidateur : ses propres saisies sont d'abord envoyées, puis toutes les versions comparées */
   function consoliderDepuisServeur(fin) {
     avecSession(function (s) {
       if (s.user.role !== 'consolidateur') { montrerErreur('Consolidation réservée', 'ce compte n’a pas le rôle de consolidateur'); if (fin) fin(null); return; }
       envoyerSaisies().then(paquetsDuServeur).then(function (ps) {
-        var W = fenetre('pte-consolidation', 'Consolider les saisies du serveur', 980);
+        return toutLire('reference').then(function (refs) { return [ps, refs]; }, function () { return [ps, []]; });
+      }).then(function (x) {
+        var ps = x[0], W = fenetre('pte-consolidation', 'Consolider les saisies du serveur', 980);
         W.surFermer = function () { if (fin) fin({ annule: true }); };
-        montrerConsolidation(W, consolider(ps, false), s.user.name || utilisateur(), [], function (r) { if (fin) fin(r); }, { publier: publierReference });
+        montrerConsolidation(W, reprendreReference(consolider(ps, false), x[1]), s.user.name || utilisateur(), [], function (r) { if (fin) fin(r); }, { publier: publierReference });
       }).catch(function (e) { montrerErreur('Consolidation impossible', e.message); if (fin) fin(null); });
     }, fin);
   }
@@ -5592,8 +5750,8 @@ var PTE_COMMUN = (function () {
       if (act === 'envoyer') {
         msg = 'Envoi en cours…'; rendre();
         envoyerSaisiesUI(function (n) {
-          if (n && !n.avert) noterSynchro('envoi');
-          majBoutons(); msg = n ? 'Envoyé : ' + n.envoyees + ' saisie' + (n.envoyees > 1 ? 's' : '') + (n.retirees ? ', ' + n.retirees + ' retirée' + (n.retirees > 1 ? 's' : '') : '') + '.' + (n.avert ? ' ' + n.avert : '') : '';
+          if (n && !n.avert && !n.exclues) noterSynchro('envoi');
+          majBoutons(); msg = n ? 'Envoyé : ' + n.envoyees + ' saisie' + (n.envoyees > 1 ? 's' : '') + (n.retirees ? ', ' + n.retirees + ' retirée' + (n.retirees > 1 ? 's' : '') : '') + (n.exclues ? ' (' + n.exclues + ' gardée' + (n.exclues > 1 ? 's' : '') + ' ici, non envoyée' + (n.exclues > 1 ? 's' : '') + ')' : '') + '.' + (n.avert ? ' ' + n.avert : '') : '';
           if (pop) rendre(); else if (n) signaler(msg);
         });
         return;
@@ -10487,7 +10645,7 @@ diffèrent. Les graphiques de trajectoire du CO₂, du thermique, de l'électric
 <tr><td>IDC actuel / projeté</td><td><code>IDC [kWh]</code> / <code>IDC projeté [kWh]</code> (variante CECB+ retenue)</td></tr>
 <tr><td>Variante CECB+</td><td><code>Audit CECB+</code> (var_A, var_B, var_C)</td></tr>
 <tr><td>Chauffage actuel / prévu</td><td><code>Agent</code> (SITG, premier terme avant « | ») rapporté au libellé de la feuille <code>Data</code> qui porte le facteur ; <code>Chauffage Type Energie Prin</code> ne sert plus qu'à nommer le réseau (CADIOM, CAD_x) / <code>Chauffage de subsitution prévu</code></td></tr>
-<tr><td>Montants</td><td><code>Estim ImmOBA</code> (par défaut), <code>DG 3.31 [CHF]</code>, <code>Prévisionnel PTE GEI</code> — au choix, menu <b>Montants</b></td></tr>
+<tr><td>Montants</td><td><code>Estim ImmOBA</code> (par défaut), <code>DG 3.31 [CHF]</code>, <code>Prévisionnel PTE GEI</code> — au choix, menu <b>Montants</b>. En mode <code>Estim ImmOBA</code>, un sous-site sans montant ImmOBA prend son <code>Estim PTE</code> (repli, marqué <b>PTE</b>)</td></tr>
 <tr><td>CO₂ projeté</td><td>calculé : IDC projeté × facteur du chauffage prévu (feuille <code>Data</code>). La colonne <code>CO2 projeté [kg/m2.an]</code> n'entre pas dans les gains ; Suivre la lit pour le gain CO₂ réel</td></tr>
 <tr><td>Facteurs d'émission</td><td>onglet <code>Data</code> du classeur, colonnes <code>FournisseurChaleur</code> / <code>FacteurCO2</code> (g/kWh), sans repli : un agent sans facteur rend le sous-site non chiffrable en CO₂, et l'outil le dit</td></tr>
 <tr><td>RPF</td><td><code>Responsable Portefeuille</code> ; « --- » = vide. Le responsable de projet (<code>GEI_Projets!Nom responsable suivi</code>) relève des projets : il figure au survol de la carte et dans Suivre.</td></tr>
@@ -10510,7 +10668,7 @@ diffèrent. Les graphiques de trajectoire du CO₂, du thermique, de l'électric
 <b>Thermique et CO₂</b> ne se comptent que si une variante CECB+ précise (A, B ou C) est retenue. <b>Classement et Scénarios comptent les mêmes gains</b>, depuis le 27.10.2026. Montants : le Classement impute à chaque objectif le coût de son lot quand il est saisi (colonnes de lots de <code>Plan_PTE</code>, quel que soit le menu <b>Montants</b>), sinon le montant du menu <b>Montants</b> ; les Scénarios comptent ce montant-là pour le sous-site entier, une seule fois pour tous ses gains.<br>
 <b>Renouvelable</b> : gain = SRE × IDC, pour les bâtiments passant d'une énergie fossile à une énergie renouvelable.<br>
 <b>Coût unitaire</b> : montant ÷ (gain × durée de vie retenue). C'est le prix de l'unité gagnée, et c'est lui qui ordonne le classement, du moins cher au plus cher.<br>
-<b>Quel montant ?</b> celui de la colonne choisie dans le menu <b>Montants</b> de l'en-tête — <code>Estim ImmOBA</code> (par défaut), <code>DG 3.31 [CHF]</code> ou <code>Prévisionnel PTE GEI</code>. Le menu indique combien de montants chaque colonne contient réellement ; en changer recalcule tous les classements, tous les coûts unitaires et l'arbitrage.<br>
+<b>Quel montant ?</b> celui de la colonne choisie dans le menu <b>Montants</b> de l'en-tête — <code>Estim ImmOBA</code> (par défaut), <code>DG 3.31 [CHF]</code> ou <code>Prévisionnel PTE GEI</code>. Avec <code>Estim ImmOBA</code>, un sous-site qui n'a pas de montant ImmOBA (absent de la clé ImmOBA du classeur, « #N/A ») prend son <code>Estim PTE</code> s'il en a un : le montant est alors marqué <b>PTE</b> dans les tableaux et dans la fiche (règle du 16.11.2026). Les autres colonnes ne reportent rien. Le menu indique combien de montants chaque colonne contient réellement, repli compris ; en changer recalcule tous les classements, tous les coûts unitaires et l'arbitrage.<br>
 <b>Durée de vie retenue</b> : 25 ans par défaut, <b>et réglable objectif par objectif</b> (menu ☰ → Paramètres de calcul → « Durée de vie »). <b>Ce n'est pas une norme SIA</b> — c'est une convention de calcul du coût de l'unité gagnée, fixée par le chef de projet PTE le 19.11.2026 (40 ans auparavant, repris de <code>Priorisation_PTE.xlsx</code>). Changer la durée générale ne change pas l'ordre des classements, seulement le coût affiché par unité gagnée. Mais une seule durée pour tous supposerait qu'une isolation d'enveloppe, une pompe à chaleur et une robinetterie s'amortissent pareil ; en régler une par objectif évite d'avantager mécaniquement celui dont les mesures durent le plus longtemps. La durée réellement appliquée est écrite en tête de colonne de chaque classement.<br>
 <b>% de l'objectif</b> : la part de l'objectif atteinte à chaque rang — 0 % = référence 2005, 100 % = cible 2030, comme la tuile de la Vue d'ensemble. La première ligne part de ce qui est déjà fait ; chaque ligne y ajoute le gain du sous-site ; au-delà de 100 %, l'objectif est dépassé. Sans référence 2005 (végétalisation, IDC, électricité au périmètre couvert), 0 % = aujourd'hui.<br>
 <b>Rang de franchissement</b> : le rang auquel le cumul des gains atteint l'écart restant à combler pour 2030 — la ligne où la colonne « % de l'objectif » atteint 100 %.</div></div>
@@ -11078,7 +11236,9 @@ const INV_MODES=[
      colonne Estim PTE et rien d'autre. */
   /* 03.11.2026 (chef de projet PTE) : « Estim CECB+ » retiré (colonne supprimée de Plan_PTE) ; la ligne « Estim PTE »
      devient « Estim ImmOBA » et lit la colonne Estim ImmOBA, par défaut. */
-  {k:'immoba',f:'invImmOBA',lbl:'Estim ImmOBA' ,short:'Estim ImmOBA'},
+  /* 20.11.2026 (chef de projet PTE, règle du 16.11.2026) : Estim ImmOBA prime ; quand il manque (#N/A : sous-site absent
+     de « Clé Invest ImmOBA »), le montant « Estim PTE » du sous-site le remplace, ligne par ligne et signalé. */
+  {k:'immoba',f:'invImmOBA',lbl:'Estim ImmOBA' ,short:'Estim ImmOBA',repli:'invEstim',repliLbl:'Estim PTE'},
   {k:'dg'    ,f:'invDG'    ,lbl:'DG 3.31'      ,short:'DG 3.31'},
   {k:'ge'    ,f:'invGE'    ,lbl:'GE-Invest'    ,short:'GE-Invest'},
   /* Aucune colonne source : le montant est une convention de l'outil, pas
@@ -11093,18 +11253,23 @@ function invDef(){return INV_MODES.find(function(m){return m.k===invMode})||INV_
 function invAvail(m){
   if(m.flat)return true;   /* le forfait ne dépend d'aucune colonne */
   return S.some(function(s){const v=s[m.f];return v!==undefined&&v!==null&&v!==''})}
-/* Dérive le montant actif. Une valeur absente reste inconnue : aucun
-   report sur une autre colonne, conformément au comportement d'origine. */
+/* Dérive le montant actif. Une valeur absente reste inconnue, sauf dans le
+   mode qui déclare un repli (Estim ImmOBA → Estim PTE, règle du 16.11.2026) :
+   le sous-site prend alors le montant de repli, marqué s.invRepli pour que
+   l'écran, la fiche et l'export le disent. Les autres modes ne reportent rien. */
+function montantPositif(v){return v!==undefined&&v!==null&&v!==''&&!isNaN(+v)&&+v>0}
 function applyInvMode(){
   const d=invDef(),f=d.f,flat=d.flat||0;
   const upd=flat
-    ?function(s){s.invVB=flat}
-    :function(s){const v=s[f];s.invVB=(v===undefined||v===null||v==='')?null:v};
+    ?function(s){s.invVB=flat;s.invRepli=false}
+    :function(s){const v=s[f];
+      if(d.repli&&!montantPositif(v)&&montantPositif(s[d.repli])){s.invVB=+s[d.repli];s.invRepli=true;return}
+      s.invRepli=false;s.invVB=(v===undefined||v===null||v==='')?null:v};
   S.forEach(upd);
   const th=$('thInv');
   if(th)th.title=flat
     ?'Aucun montant dans ce mode : le coût unitaire est déclaré identique pour tous, le classement se fait sur la seule contribution'
-    :('Montant issu de la colonne « '+d.short+' »');
+    :('Montant issu de la colonne « '+d.short+' »'+(d.repli?' ; à défaut, « '+d.repliLbl+' » (marqué '+d.repliLbl.replace('Estim ','')+')':''));
   const wr=$('arbFlatWarn');if(wr)wr.style.display=flat?'block':'none';
   const wr2=$('rankFlatWarn');if(wr2)wr2.style.display=flat?'block':'none'}
 /* Diagnostic : combien de montants chaque colonne contient-elle réellement,
@@ -11112,18 +11277,25 @@ function applyInvMode(){
    afficher exactement les mêmes chiffres — sinon le fichier source diffère. */
 let invCols={estim:null,cecb:null,immoba:null,ge:null,dg:null};
 function invStats(m){
-  if(m.flat)return{n:S.length,sum:S.length*m.flat};
-  let n=0,sum=0;
+  if(m.flat)return{n:S.length,sum:S.length*m.flat,nRepli:0};
+  let n=0,sum=0,nRepli=0;
   S.forEach(function(s){const v=s[m.f];
-    if(v!==undefined&&v!==null&&v!==''&&!isNaN(+v)&&+v>0){n++;sum+=+v}});
-  return{n:n,sum:sum}}
+    if(montantPositif(v)){n++;sum+=+v}
+    else if(m.repli&&montantPositif(s[m.repli])){n++;nRepli++;sum+=+s[m.repli]}});
+  return{n:n,sum:sum,nRepli:nRepli}}
+/* Marque d'un montant repris du repli (Estim PTE à la place d'Estim ImmOBA) :
+   court à l'écran, expliqué au survol. Rien si le montant affiché est un coût de lot. */
+function invRepliMark(s){
+  if(!s||!s.invRepli)return'';
+  const d=invDef();
+  return ' <span class="inv-repli" style="font-size:.55rem;font-weight:600;color:var(--ink3);border:1px solid var(--line);border-radius:3px;padding:0 2px;vertical-align:1px" title="« '+esc(d.short)+' » absent pour ce sous-site : montant repris de « '+esc(d.repliLbl||'')+' » (règle du 16.11.2026)">PTE</span>'}
 function invFmt(v){return v>=1e6?(v/1e6).toFixed(0)+' MCHF':(v>=1e3?(v/1e3).toFixed(0)+' kCHF':String(Math.round(v)))}
 function invDiag(){
   return INV_MODES.map(function(m){
     const st=invStats(m);
     if(m.flat)return m.short+' : coût unitaire déclaré identique pour tous — aucune colonne lue, '
       +'le classement se fait sur la seule contribution';
-    return m.short+' : '+(invAvail(m)?(st.n+' montants > 0, total '+invFmt(st.sum)
+    return m.short+' : '+(invAvail(m)?(st.n+' montants > 0'+(st.nRepli?' dont '+st.nRepli+' repris de « '+m.repliLbl+' »':'')+', total '+invFmt(st.sum)
       +(invCols[m.k]?' (colonne « '+invCols[m.k]+' »)':'')):'colonne absente')}).join('\n')}
 function popInv(){
   const el=$('gInv');if(!el)return;
@@ -11135,7 +11307,7 @@ function popInv(){
       o.textContent=m.lbl+' · coût unitaire identique partout';
       o.title='Aucune colonne financière n\'est lue : le coût unitaire est déclaré le même pour tous les sous-sites, si bien qu\'il ne départage plus rien. Le classement se fait alors sur la seule contribution, du plus gros contributeur au plus petit, et tout sous-site dont la contribution est mesurable y figure — chiffré ou non.'}
     else if(av){const st=invStats(m);
-      o.textContent=m.lbl+' · '+st.n+' montants · '+invFmt(st.sum);
+      o.textContent=m.lbl+' · '+st.n+' montants'+(st.nRepli?' (dont '+st.nRepli+' '+m.repliLbl+')':'')+' · '+invFmt(st.sum);
       /* le menu de la ligne de contexte doit rester court : le détail
          complet reste dans l'infobulle du menu */
       o.title=invCols[m.k]?('Colonne « '+invCols[m.k]+' » du fichier'):''}
@@ -11516,7 +11688,7 @@ function lignesClassement(){
     row.push(itTh&&itTh.coutUnit!=null?csvNum(itTh.coutUnit,4):'');
     const itCo2=hasObj?adjByKey.co2[id]:null;
     row.push(itCo2&&itCo2.coutUnit!=null?csvNum(itCo2.coutUnit*1000,4):'');
-    row.push(invDef().short);
+    row.push(s.invRepli?(invDef().repliLbl+' (repli, '+invDef().short+' absent)'):invDef().short);
     row.push(s.invVB!=null?csvNum(s.invVB/1000,1):'');
     row.push(etatCecbLabel(s));
     row.push(alertsFor(s).join(' | '));
@@ -13805,7 +13977,7 @@ function objTable(key,R,meta,bySiteId,f){
     const coutDisp=plat?'<span title="Coût unitaire déclaré identique pour tous les sous-sites : il ne départage plus le classement, qui est trié sur la seule contribution" style="color:var(--ink3)">=</span>'
       :(key==='pv'||key==='idc'||key==='eau'?'—':objFmtNum(it.coutUnit,key==='veg'?0:4));
     const estimDisp=plat?'<span title="Aucun montant : le mode hors chiffrage ne lit aucune colonne financière" style="color:var(--ink3)">—</span>'
-      :objFmtNum(it.estim,0);
+      :objFmtNum(it.estim,0)+((it.lot||key==='veg')?'':invRepliMark(s));
     /* Sur l'objectif IDC, les deux dernières colonnes chiffrées portent les
        deux IDC plutôt qu'un montant et un coût unitaire qui ne trient rien.
        Le millésime s'affiche sous l'IDC actuel quand il diffère de l'année
@@ -13861,7 +14033,7 @@ function objTable(key,R,meta,bySiteId,f){
         '<td style="font-size:.63rem"'+(s.rp?' title="'+esc(s.rp)+'"':'')+'>'+(estHorsPerimetre(s)?hpChip(s):esc(s.rp?rpNom(s.rp):'—'))+'</td>'+(K.pat?'<td>'+patBg(s.pat)+'</td>':'')+(K.cecb?'<td>'+cecbBg(s)+'</td>':'')+(K.ch?'<td>'+hBg(s.ht)+'</td>':'')+(K.sub?'<td>'+subBg(s.hsub,s.ht)+'</td>':'')+
         K.extra.map(function(x){return '<td style="text-align:right">'+x.v(s,null)+'</td>'}).join('')+
         '<td colspan="'+((key==='th'?5:4)-(K.montant||key==='idc'?0:1))+'" style="text-align:center;font-size:.66rem">'+(key==='veg'?'surface végétalisée non renseignée':repliTexte(s,key))+'</td>'+
-        ((K.montant||key==='idc')?'<td style="text-align:right">'+(key==='veg'?'—':(s.invVB>0?objFmtNum(s.invVB,0):'—'))+'</td>':'')+
+        ((K.montant||key==='idc')?'<td style="text-align:right">'+(key==='veg'?'—':(s.invVB>0?objFmtNum(s.invVB,0)+invRepliMark(s):'—'))+'</td>':'')+
         '<td>'+alerteChip(alertsFor(s))+qualiChip(s.id)+'</td></tr>'}
   html+='</tbody></table>';
   return html}
@@ -13921,7 +14093,7 @@ function objTousTable(bySiteId,f){
       if(g==null)html+='<td style="color:#ddd;text-align:right">—</td>';
       else{const col=row.franchis[k]?'var(--ok)':'var(--ink3)',wt=row.franchis[k]?'700':'400';
         html+='<td style="color:'+col+';font-weight:'+wt+';text-align:right">'+objFmtNum(g,0)+' <span style="font-size:.6rem;color:var(--ink3)">(#'+row.rangs[k]+')</span></td>'}}
-    html+='<td style="text-align:right;font-weight:700">'+row.servis+'</td><td style="text-align:right">'+objFmtNum(row.s.invVB,0)+'</td>'+
+    html+='<td style="text-align:right;font-weight:700">'+row.servis+'</td><td style="text-align:right">'+objFmtNum(row.s.invVB,0)+invRepliMark(row.s)+'</td>'+
       '<td>'+alerteChip(alertsFor(row.s))+qualiChip(row.id)+'</td></tr>'});
   /* 21.10.2026 (chef de projet PTE) : la vue « Tous les objectifs » montre aussi les sous-sites
      qui ne contribuent à aucun objectif chiffré, à la suite, du plus gros
@@ -13938,7 +14110,7 @@ function objTousTable(bySiteId,f){
       html+='<tr class="row-click" tabindex="0" data-id="'+esc(r.id)+'" data-act="toggleDetail" style="color:var(--ink3)"><td>—</td><td><b>'+esc(r.id)+'</b></td>'+planCell(r.id)+'<td>'+nomBat(r.id,r.nom)+'</td>'+
         '<td style="font-size:.63rem"'+(r.rp?' title="'+esc(r.rp)+'"':'')+'>'+(estHorsPerimetre(r)?hpChip(r):esc(r.rp?rpNom(r.rp):'—'))+'</td><td>'+cecbBg(r)+'</td>';
       for(const k of keys)html+='<td style="color:#ddd;text-align:right">—</td>';
-      html+='<td style="text-align:right">0</td><td style="text-align:right">'+objFmtNum(r.invVB,0)+'</td>'+
+      html+='<td style="text-align:right">0</td><td style="text-align:right">'+objFmtNum(r.invVB,0)+(r.invVB>0?invRepliMark(r):'')+'</td>'+
         '<td>'+alerteChip(alertsFor(r))+qualiChip(r.id)+'</td></tr>'})}
   html+='</tbody></table>';
   return html}
@@ -14087,7 +14259,7 @@ const bloc=function(t,corps){return '<section class="fs"><h5>'+t+'</h5>'+corps+'
 const dotCp=(cp>=80?'dot-vert':cp>=50?'dot-orange':'dot-rouge'),motCp=(cp>=80?'complète':cp>=50?'partielle':'lacunaire');
 const bBatCorps=(
   kv('SRE','<b>'+fmtSRE(site.sre)+'</b>','','Surface de référence énergétique : la surface chauffée du sous-site, en mètres carrés. C\'est elle qui ramène toutes les consommations au mètre carré et rend comparables deux sous-sites de tailles différentes.')+
-  kv('Montant actif','<b>'+fmtInv(site.invVB)+'</b>',invDef().short)+
+  kv('Montant actif','<b>'+fmtInv(site.invVB)+'</b>',site.invRepli?(invDef().repliLbl+' — '+invDef().short+' absent'):invDef().short)+
   kv('Complétude','<b>'+cp+' %</b> <span class="sem sm"><i class="sem-dot '+dotCp+'"></i>'+motCp+'</span>','')+
   (sc.t!=null?kv('Priorité (classements par objectif)','<b>'+sc.t+'</b>',''):'')+
   (site.diag!=null?kv('Diag polluants','<b>'+esc(site.diag||'—')+'</b>',diagNiveau(site.diag)?(DIAG_NIV[diagNiveau(site.diag)].p?'contraintes −'+DIAG_NIV[diagNiveau(site.diag)].p+' sur 25 (matrice)':''):(site.diag?'valeur non reconnue, sans effet':'non renseigné'),'Colonne « Diag polluants » de Plan_PTE : existence d\'un diagnostic des polluants du bâtiment (amiante, PCB, plomb…), pas leur présence. Contrainte légère de la matrice urgence × faisabilité.'):'')+
