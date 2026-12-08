@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uB4I4XHtndcpydYDhgSYYPYBoDT/yNRBcGoKWMvVd4o='; style-src 'unsafe-inline'; style-src-elem 'sha256-B99uLazBHxPpBx4bY83alqAsNJmUDIxv1ptm71X+7RI='; style-src-attr 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HJ5jd9W6+UVcIBAQzSaswBMmPslQeg+tEC7UiCwVDYM='; style-src 'unsafe-inline'; style-src-elem 'sha256-B99uLazBHxPpBx4bY83alqAsNJmUDIxv1ptm71X+7RI='; style-src-attr 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -361,8 +361,7 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
  <div class="mod-h"><h3>Arrivées et départs — suivi mensuel</h3><button data-clic="fermer('mMouv')">✕</button></div>
  <div class="mod-b" id="mvB"></div>
  <div class="mod-f"><span><button class="bt bt-s" data-clic="mvExpCSV()">📄 CSV</button>
-  <button class="bt bt-s" data-clic="mvExpJSON()">💾 JSON</button>
-  <label class="bt bt-s" style="cursor:pointer">📥 Importer un JSON<input type="file" accept=".json" hidden data-change="mvImpJSON(event)"></label></span>
+  </span>
   <button class="bt bt-s bt-p" data-clic="fermer('mMouv')">Fermer</button></div>
 </div></div>
 
@@ -729,6 +728,7 @@ function fiche(id){
       ${ligne('Site / affectation',esc(p.affectation))}
       ${ligne('Téléphone',p.tel?`<a href="tel:${esc(p.tel)}">${esc(p.tel)}</a>`:'')}
       ${ligne('Courriel',p.email?`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:'')}
+      ${ligne('Mouvements',mvHistorique(p))}
       ${p.statut==='vacant'?'<tr><th>Statut</th><td style="color:var(--rouge);font-weight:bold">Poste vacant</td></tr>':''}
      </table>
     </div>
@@ -947,7 +947,7 @@ function rendreMouv(){
   const n=(m,t)=>MOUVEMENTS.filter(x=>x.mois===m&&x.type===t).length;
   let h=`<div class="aide">Suivi mensuel des <b>arrivées</b>, <b>départs</b> et <b>mouvements internes</b>. Le mois est celui de
     l'organigramme où l'évènement apparaît. ${DONNEES.length?`Effectif actuel : <b>${DONNEES.filter(p=>!estVacant(p)).length}</b> collaborateurs.`:''}
-    Les mouvements sont enregistrés dans le fichier : pour les conserver, exporter l'outil complet (ou le JSON des mouvements).
+    Les mouvements voyagent avec l'annuaire : un seul JSON (« Exporter → JSON ») ou l'outil complet les contient. Un mouvement interne apparaît aussi sur la fiche de la personne.
     À chaque import d'un annuaire, l'outil détecte lui-même les écarts avec l'annuaire précédent.</div>`;
   if(mvDetect){
     h+=`<h4 style="font-size:12px;text-transform:uppercase;color:var(--violet);margin:6px 0 8px;border-bottom:2px solid var(--violet);padding-bottom:3px">Détecté à l'import — à valider</h4>
@@ -1018,6 +1018,8 @@ function detecterMouvements(avant){
           note:'de '+[x.direction,x.unite||x.service].filter(Boolean).join(' › ')+' vers '+[p.direction,p.unite||p.service].filter(Boolean).join(' › ')});}});
   Object.keys(a).forEach(k=>{if(!n[k]){const p=a[k];
     r.push({type:'depart',nom:p.nom,fonction:p.fonction,direction:p.direction,unite:p.unite||p.service,ok:true})}});
+  const deja=new Set(MOUVEMENTS.map(m=>m.type+'|'+cle(m.nom)+(m.type==='interne'?'|'+(m.note||''):'')));
+  for(let i=r.length-1;i>=0;i--){const x=r[i];if(deja.has(x.type+'|'+cle(x.nom)+(x.type==='interne'?'|'+(x.note||''):'')))r.splice(i,1)}
   if(!r.length)return;
   const ordre={arrivee:0,depart:1,interne:2};r.sort((x,y)=>ordre[x.type]-ordre[y.type]||x.nom.localeCompare(y.nom,'fr'));
   mvDetect={mois:moisCourant(),L:r};mvMois='';rendreMouv();ouvrir('mMouv');
@@ -1035,19 +1037,20 @@ function mvExpCSV(){
   tel(new Blob(['﻿'+C.join(';')+'\n'+mvTries().map(o=>C.map(c=>csvEsc(c==='type'?TYPES_MV[o.type]:(o[c]||''))).join(';')).join('\n')+'\n'],
     {type:'text/csv;charset=utf-8;'}),'mouvements_OCBA_'+horodate()+'.csv');toast('📄 '+MOUVEMENTS.length+' mouvements exportés','ok');
 }
-function mvExpJSON(){
-  tel(new Blob([JSON.stringify(mvTries())],{type:'application/json'}),'trombinoscope_mouvements.json');toast('💾 JSON des mouvements exporté','ok');
+function mvFusion(L){
+  let k=0;
+  (Array.isArray(L)?L:[]).forEach(o=>{
+    if(o&&o.mois&&o.nom&&TYPES_MV[o.type]&&!MOUVEMENTS.some(y=>mvCle(y)===mvCle(o))){
+      MOUVEMENTS.push({mois:String(o.mois),type:o.type,nom:String(o.nom),fonction:o.fonction||'',direction:o.direction||'',unite:o.unite||'',note:o.note||''});k++}});
+  return k;
 }
-function mvImpJSON(e){
-  const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{try{
-    const d=JSON.parse(ev.target.result);if(!Array.isArray(d))throw 0;let k=0;
-    d.forEach(o=>{if(o&&o.mois&&o.nom&&TYPES_MV[o.type]&&!MOUVEMENTS.some(y=>mvCle(y)===mvCle(o))){MOUVEMENTS.push(o);k++}});
-    mvMois='';mouvements();toast('✅ '+k+' mouvement'+(k>1?'s':'')+' ajouté'+(k>1?'s':''),'ok');
-  }catch(err){toast('⚠️ JSON invalide','wr')}};
-  r.readAsText(f);e.target.value='';
+function mvVoir(m){fermer('mFiche');mvMois=m;mouvements()}
+function mvHistorique(p){
+  const L=MOUVEMENTS.filter(o=>cle(o.nom)===cle(p.nom)).sort((a,b)=>b.mois.localeCompare(a.mois));
+  if(!L.length)return '';
+  return L.map(o=>`<div style="margin-bottom:3px"><a class="lien" data-clic="mvVoir('${esc(o.mois)}')">${esc(moisLib(o.mois))}</a> ·
+    <b class="mv-${o.type==='arrivee'?'a':o.type==='depart'?'d':'i'}">${TYPES_MV[o.type]}</b>${o.note?' — '+esc(o.note):''}</div>`).join('');
 }
-
 /* ---------- EXPORTS ---------- */
 const COLS=['nom','fonction','direction','service','unite','uo','chef','affectation','tel','email','sexe','statut','hierarchie'];
 function ligneCSV(p){return COLS.map(c=>csvEsc(c==='hierarchie'?chemin(p).join(' › '):(c==='statut'?(p.statut||'pourvu'):(p[c]||'')))).join(';')}
@@ -1063,7 +1066,7 @@ function modeleCSV(){
   toast('📄 Modèle téléchargé','ok');
 }
 function expJSON(){
-  tel(new Blob([JSON.stringify(DONNEES)],{type:'application/json'}),'trombinoscope_data.json');
+  tel(new Blob([JSON.stringify({people:DONNEES,mouvements:MOUVEMENTS})],{type:'application/json'}),'trombinoscope_data.json');
   fermer('mExport');toast('💾 JSON exporté','ok');
 }
 function expHTML(avecDonnees){
@@ -1257,7 +1260,8 @@ function chargeJSON(e){
     if(DONNEES.length&&!confirm('Remplacer l\'annuaire par '+arr.length+' fiches ?\n(Vos notes personnelles sont conservées.)'))return;
     const avant=instantane();
     DONNEES=arr.map((p,i)=>Object.assign({id:p.id||i+1,affectation:'',statut:'',photo:'',unite:'',uo:'',chef:'',tel:'',email:'',sexe:'',gen:0,ordre:i},p));
-    fermer('mImport');majFiltres();compter();rendre();toast('✅ '+arr.length+' fiches chargées','ok');detecterMouvements(avant);
+    const nmv=Array.isArray(d.mouvements)?mvFusion(d.mouvements):0;
+    fermer('mImport');majFiltres();compter();rendre();toast('✅ '+arr.length+' fiches chargées'+(nmv?' · '+nmv+' mouvement'+(nmv>1?'s':''):''),'ok');detecterMouvements(avant);
   }catch(err){toast('⚠️ JSON invalide','wr')}};
   r.readAsText(f);e.target.value='';
 }
@@ -1745,7 +1749,7 @@ function rendre3D(L){
    ================================================================ */
 (function(){
   var VERSIONS = [
-    {"date": "08.12.2026", "objet": "trombinoscope", "version": "v3.3", "titre": "Arrivées et départs, suivi mensuel", "points": ["Nouveau bouton « Mouvements » : tableau mois par mois des arrivées, des départs et des mouvements internes, avec le solde, puis le détail du mois choisi.", "À l'import d'un annuaire (JSON ou CSV), l'outil compare avec l'annuaire précédent et propose la liste des arrivées, départs et changements d'unité : on choisit le mois, on décoche les faux positifs, on valide.", "Ajout manuel d'un mouvement en mode administration ; export CSV et JSON des mouvements, import du JSON.", "Les mouvements sont embarqués dans l'outil complet exporté. Historique de septembre à décembre 2026 reconstitué depuis les rapports."]},
+    {"date": "08.12.2026", "objet": "trombinoscope", "version": "v3.3", "titre": "Arrivées et départs, suivi mensuel", "points": ["Nouveau bouton « Mouvements » : tableau mois par mois des arrivées, des départs et des mouvements internes, avec le solde, puis le détail du mois choisi.", "Les mouvements voyagent avec l'annuaire : un seul fichier JSON (annuaire et mouvements) à exporter ou à importer, et l'outil complet les embarque.", "Chaque fiche affiche les mouvements de la personne (arrivée, mouvement interne avec le détail de l'ancienne et de la nouvelle unité), avec un lien vers le mois concerné.", "À l'import d'un annuaire, l'outil compare avec l'annuaire précédent et propose les arrivées, départs et changements d'unité non encore enregistrés : on choisit le mois, on décoche les faux positifs, on valide.", "Ajout manuel d'un mouvement en mode administration ; export CSV. Historique de septembre à décembre 2026 reconstitué depuis les rapports."]},
     {"date": "13.10.2026", "objet": "trombinoscope", "version": "v3.2", "titre": "Numéro de version et historique", "points": ["Le pied de page porte le numéro de version de l'outil ; un clic dessus ouvre cet historique, comme dans les autres outils OCBA.", "L'historique affiché est le même partout : « Cet outil » ne montre que le trombinoscope, « Tous les outils » montre les cinq."]},
     {"date": "12.10.2026", "objet": "trombinoscope", "version": "v3.1", "titre": "Organigramme du 01.10.2026", "points": ["Chaque fiche a été comparée à sa case dans l'organigramme d'octobre : 289 → 294 fiches (270 personnes, 24 postes vacants).", "Mutations vers la DPTE (cinq personnes) et nouveau Pôle spécialistes techniques (cinq personnes) ; une mutation vers la DRT.", "Les neuf responsables de secteur de la DPTE deviennent « Chef / Cheffe de projets » ; le Secteur projets DRT 6 disparaît au profit du Secteur portefeuille 9.", "Deux départs : un poste devenu vacant, une fiche supprimée."]},
     {"date": "12.10.2026", "objet": "trombinoscope", "version": "v3.0", "titre": "Cinquième vue : organigramme 3D", "points": ["La hiérarchie en arbre conique navigable : une unité est un plateau, ses sous-unités se répartissent en cercle au niveau du dessous, les personnes forment une couronne autour de leur unité.", "Seule la branche ouverte est dépliée. Un clic sur une unité la déplie et y amène la caméra, un clic sur un visage ouvre la fiche ; glisser pour pivoter, molette pour zoomer, Échap pour revenir à la vue d'ensemble.", "Canvas 2D et projection perspective écrits à la main : aucune librairie 3D, aucune requête réseau.", "Le CSV est régénéré depuis le JSON : la désynchronisation signalée en septembre est résorbée."]},
@@ -1917,7 +1921,7 @@ const ACTIONS={ouvrir,fermer,rendre,majServices,basculeFiltreNotes,basculeVacant
   ongletNotes,ouvrirNotes,ajouterTag,renommerTag,supprimerTag,resetTags,exportNotes,importNotes,effacerNotes,quizStart,quizRep,stats,listeSansPhoto,
   expCSV,modeleCSV,expJSON,expHTML,basculeAdmin,verifPass,viderDonnees,fEdition,chargePhoto,enregistrer,supprimer,ongl,chargeCSV,appliquerCSV,
   chargePhotos,appliquerPhotos,chargeJSON,vers3D,reset3D,tout3D,auto3D,zoom3D,cliquer,imprimer,
-  mouvements,mvChoisir,mvDate,mvCoche,mvIgnorer,mvAjouter,mvSupprimer,mvValiderDetect,mvExpCSV,mvExpJSON,mvImpJSON};
+  mouvements,mvChoisir,mvDate,mvCoche,mvIgnorer,mvAjouter,mvSupprimer,mvValiderDetect,mvExpCSV,mvVoir};
 function executerActions(texte,el,ev){
   const re=/\s*([A-Za-z_$][\w$]*)\(((?:'[^']*'|"(?:[^"\\]|\\.)*"|[^()'"])*)\)\s*(?:;|$)/y;
   let i=0,m;
