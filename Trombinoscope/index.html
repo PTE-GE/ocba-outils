@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pG+KvAU3Eu8lAr6iT0e0bbe5zydcnYGKIFcZdtKcw/4='; style-src 'unsafe-inline'; style-src-elem 'sha256-DGMX/qDMf6OkuLeyiHwDvsi1iiEdSFJc3tCuoCrQCj8='; style-src-attr 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uB4I4XHtndcpydYDhgSYYPYBoDT/yNRBcGoKWMvVd4o='; style-src 'unsafe-inline'; style-src-elem 'sha256-B99uLazBHxPpBx4bY83alqAsNJmUDIxv1ptm71X+7RI='; style-src-attr 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -240,6 +240,12 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
  .duo,.qz .rep{grid-template-columns:1fr}
  .grille.liste .fiche{flex-wrap:wrap}
 }
+.mv-tab{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+.mv-tab th{background:var(--teal);color:#fff;text-align:left;padding:5px 8px}
+.mv-tab td{padding:5px 8px;border-bottom:1px solid var(--bord);vertical-align:top}
+.mv-tab tr.cl{cursor:pointer}.mv-tab tr.cl:hover td{background:var(--bleupale)}
+.mv-tab tr.sel td{background:var(--bleupale);font-weight:bold}
+.mv-a{color:var(--vertfonce)}.mv-d{color:var(--rouge)}.mv-i{color:var(--violet)}
 </style></head><body>
 
 <div class="bandeau"></div>
@@ -252,6 +258,7 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
   <button class="bt bt-v" data-clic="ouvrirNotes()">📝 Mes notes <span id="nbNotes"></span></button>
   <button class="bt" data-clic="quizStart()">🎯 Mémoriser</button>
   <button class="bt" data-clic="stats()">📊 Effectifs</button>
+  <button class="bt" data-clic="mouvements()">📅 Mouvements</button>
   <button class="bt" data-clic="ouvrir('mExport')">📤 Exporter</button>
   <button class="bt" id="btImport" data-clic="ouvrir('mImport')">📥 Importer</button>
   <button class="bt adm" data-clic="fEdition(null)">➕ Ajouter</button>
@@ -288,7 +295,7 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
 
 <footer>
  <span id="fSrc"></span>
- <span>Trombinoscope OCBA · <a href="#" data-pte-versions="trombinoscope" title="Historique des versions">v3.2 · 13.10.2026</a></span>
+ <span>Trombinoscope OCBA · <a href="#" data-pte-versions="trombinoscope" title="Historique des versions">v3.3 · 08.12.2026</a></span>
  <span>Données nominatives internes — usage interne OCBA. Aucune donnée ne quitte ce poste.</span>
 </footer>
 
@@ -347,6 +354,16 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
  <div class="mod-h"><h3>Effectifs</h3><button data-clic="fermer('mStats')">✕</button></div>
  <div class="mod-b" id="statsB"></div>
  <div class="mod-f"><span></span><button class="bt bt-s bt-p" data-clic="fermer('mStats')">Fermer</button></div>
+</div></div>
+
+<!-- MOUVEMENTS -->
+<div class="ovl" id="mMouv"><div class="mod large">
+ <div class="mod-h"><h3>Arrivées et départs — suivi mensuel</h3><button data-clic="fermer('mMouv')">✕</button></div>
+ <div class="mod-b" id="mvB"></div>
+ <div class="mod-f"><span><button class="bt bt-s" data-clic="mvExpCSV()">📄 CSV</button>
+  <button class="bt bt-s" data-clic="mvExpJSON()">💾 JSON</button>
+  <label class="bt bt-s" style="cursor:pointer">📥 Importer un JSON<input type="file" accept=".json" hidden data-change="mvImpJSON(event)"></label></span>
+  <button class="bt bt-s bt-p" data-clic="fermer('mMouv')">Fermer</button></div>
 </div></div>
 
 <!-- EXPORT -->
@@ -464,6 +481,7 @@ footer a:hover{color:var(--violet);border-bottom-color:var(--violet)}
 <div class="admin-on" id="badgeAdmin" style="display:none">Mode administration activé</div>
 
 <script type="application/json" id="donnees">[]</script>
+<script type="application/json" id="mouvements">[]</script>
 <script>
 /* ==================================================================
    TROMBINOSCOPE OCBA — outil local, aucune donnée ne sort du poste.
@@ -475,7 +493,8 @@ const MDP = null;   /* copie publique : mode administration désactivé */
 /* Les données vivent dans le bloc <script type="application/json" id="donnees"> : ce script-ci ne change jamais,
    son empreinte dans la politique de sécurité (CSP) reste donc vraie, y compris dans l'outil complet exporté. */
 let DONNEES = (function(){try{const d=JSON.parse(document.getElementById('donnees').textContent||'[]');return Array.isArray(d)?d:[]}catch(e){return[]}})();
-const SOURCE = 'Trombi OCBA août 2026 + organigramme du 01.10.2026';
+const SOURCE = 'Trombi OCBA décembre 2026 + organigramme du 01.12.2026';
+let MOUVEMENTS = (function(){try{const d=JSON.parse(document.getElementById('mouvements').textContent||'[]');return Array.isArray(d)?d:[]}catch(e){return[]}})();
 
 let vue='grille', admin=false, courant=null, listeAff=[], photoTmp='';
 let filtreNotes=false, voirVacants=false, replies=new Set();
@@ -903,6 +922,132 @@ function listeSansPhoto(){
       <td>${esc(p.service)}</td><td>${p.photo?'silhouette générique':'aucune photo'}</td></tr>`).join('')}</table>`;
 }
 
+/* ---------- MOUVEMENTS : arrivées et départs, suivi mensuel ---------- */
+const TYPES_MV={arrivee:'Arrivée',depart:'Départ',interne:'Mouvement interne'};
+let mvMois='', mvDetect=null;
+function estVacant(p){return p.statut==='vacant'||/^Poste vacant/.test(p.nom||'')}
+function instantane(){return DONNEES.map(p=>({nom:p.nom,statut:p.statut,fonction:p.fonction,direction:p.direction,service:p.service,unite:p.unite}))}
+function moisCourant(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function moisLib(m){const s=String(m).split('-');
+  return (['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][+s[1]-1]||'?')+' '+s[0]}
+function mvCle(o){return o.mois+'|'+o.type+'|'+cle(o.nom)}
+function mouvements(){
+  if(!mvMois)mvMois=MOUVEMENTS.length?MOUVEMENTS.map(m=>m.mois).sort().pop():moisCourant();
+  rendreMouv();ouvrir('mMouv');
+}
+function mvLigne(o,i){
+  const p=DONNEES.find(x=>!estVacant(x)&&cle(x.nom)===cle(o.nom));
+  const nom=p?`<a class="lien" data-clic="fermer('mMouv');fiche(${p.id})">${esc(o.nom)}</a>`:esc(o.nom);
+  const ou=[o.direction,o.unite].filter(Boolean).join(' › ');
+  return `<tr><td><b>${nom}</b></td><td>${esc(o.fonction||'')}</td><td>${esc(ou)}</td><td>${esc(o.note||'')}</td>
+    <td class="adm" style="width:24px"><a class="lien" data-clic="mvSupprimer(${i})" title="Supprimer ce mouvement">✕</a></td></tr>`;
+}
+function rendreMouv(){
+  const mois=[...new Set(MOUVEMENTS.map(m=>m.mois))].sort().reverse();
+  const n=(m,t)=>MOUVEMENTS.filter(x=>x.mois===m&&x.type===t).length;
+  let h=`<div class="aide">Suivi mensuel des <b>arrivées</b>, <b>départs</b> et <b>mouvements internes</b>. Le mois est celui de
+    l'organigramme où l'évènement apparaît. ${DONNEES.length?`Effectif actuel : <b>${DONNEES.filter(p=>!estVacant(p)).length}</b> collaborateurs.`:''}
+    Les mouvements sont enregistrés dans le fichier : pour les conserver, exporter l'outil complet (ou le JSON des mouvements).
+    À chaque import d'un annuaire, l'outil détecte lui-même les écarts avec l'annuaire précédent.</div>`;
+  if(mvDetect){
+    h+=`<h4 style="font-size:12px;text-transform:uppercase;color:var(--violet);margin:6px 0 8px;border-bottom:2px solid var(--violet);padding-bottom:3px">Détecté à l'import — à valider</h4>
+     <div class="aide" style="border-left-color:var(--violet)">Mois à enregistrer : <input type="month" id="mvDM" value="${esc(mvDetect.mois)}" data-change="mvDate(this.value)">
+      · décocher ce qui n'est pas un vrai mouvement (changement d'orthographe, par exemple).</div>
+     <table class="mv-tab"><tr><th style="width:24px"></th><th>Type</th><th>Personne</th><th>Fonction</th><th>Détail</th></tr>
+     ${mvDetect.L.map((x,i)=>`<tr><td><input type="checkbox" ${x.ok?'checked':''} data-change="mvCoche(${i},this)"></td>
+       <td class="mv-${x.type==='arrivee'?'a':x.type==='depart'?'d':'i'}">${TYPES_MV[x.type]}</td><td><b>${esc(x.nom)}</b></td>
+       <td>${esc(x.fonction||'')}</td><td>${esc(x.note||[x.direction,x.unite].filter(Boolean).join(' › '))}</td></tr>`).join('')}</table>
+     <div style="margin-bottom:16px"><button class="bt bt-p" data-clic="mvValiderDetect()">✔ Enregistrer la sélection</button>
+      <button class="bt" data-clic="mvIgnorer()">Ignorer</button></div>`;
+  }
+  if(!mois.length){h+=`<div class="aide">Aucun mouvement enregistré pour l'instant.</div>`}
+  else{
+    h+=`<table class="mv-tab"><tr><th>Mois</th><th>Arrivées</th><th>Départs</th><th>Internes</th><th>Solde</th></tr>`+
+      mois.map(m=>{const a=n(m,'arrivee'),d=n(m,'depart'),i=n(m,'interne');
+        return `<tr class="cl${m===mvMois?' sel':''}" data-clic="mvChoisir('${m}')"><td>${moisLib(m)}</td>
+         <td class="mv-a">${a?'+'+a:'0'}</td><td class="mv-d">${d?'−'+d:'0'}</td><td class="mv-i">${i}</td>
+         <td><b>${a-d>0?'+':a-d<0?'−':''}${Math.abs(a-d)}</b></td></tr>`}).join('')+`</table>`;
+    if(mvMois){
+      h+=`<h4 style="font-size:12px;text-transform:uppercase;color:var(--teal);margin:6px 0 8px;border-bottom:2px solid var(--teal);padding-bottom:3px">${moisLib(mvMois)}</h4>`;
+      ['arrivee','depart','interne'].forEach(t=>{
+        const L=MOUVEMENTS.map((o,i)=>[o,i]).filter(([o])=>o.mois===mvMois&&o.type===t)
+          .sort((a,b)=>a[0].nom.localeCompare(b[0].nom,'fr'));
+        if(!L.length)return;
+        h+=`<div style="font-weight:bold;margin:8px 0 4px" class="mv-${t==='arrivee'?'a':t==='depart'?'d':'i'}">${t==='arrivee'?'↗':t==='depart'?'↘':'⇄'} ${TYPES_MV[t]}${L.length>1&&t!=='interne'?'s':''} (${L.length})</div>
+          <table class="mv-tab"><tr><th style="width:24%">Personne</th><th style="width:24%">Fonction</th><th style="width:26%">Unité</th><th>Note</th><th class="adm"></th></tr>
+          ${L.map(([o,i])=>mvLigne(o,i)).join('')}</table>`;
+      });
+    }
+  }
+  h+=`<details class="adm" style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold">➕ Ajouter un mouvement</summary>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <div class="chp"><label>Mois</label><input type="month" id="mvM" value="${esc(mvMois||moisCourant())}"></div>
+    <div class="chp"><label>Type</label><select id="mvT"><option value="arrivee">Arrivée</option><option value="depart">Départ</option><option value="interne">Mouvement interne</option></select></div>
+    <div class="chp"><label>Nom complet *</label><input id="mvN"></div>
+    <div class="chp"><label>Fonction</label><input id="mvF"></div>
+    <div class="chp"><label>Direction</label><input id="mvD"></div>
+    <div class="chp"><label>Unité</label><input id="mvU"></div>
+    <div class="chp" style="grid-column:1/3"><label>Note</label><input id="mvR" placeholder="ex. départ au 30.11 · promu responsable des finances"></div>
+   </div><button class="bt bt-p" data-clic="mvAjouter()">Ajouter</button></details>`;
+  $('mvB').innerHTML=h;
+}
+function mvChoisir(m){mvMois=m;rendreMouv()}
+function mvDate(v){if(mvDetect)mvDetect.mois=v}
+function mvCoche(i,el){if(mvDetect&&mvDetect.L[i])mvDetect.L[i].ok=el.checked}
+function mvIgnorer(){mvDetect=null;rendreMouv()}
+function mvAjouter(){
+  const o={mois:$('mvM').value,type:$('mvT').value,nom:$('mvN').value.trim(),fonction:$('mvF').value.trim(),
+    direction:$('mvD').value.trim(),unite:$('mvU').value.trim(),note:$('mvR').value.trim()};
+  if(!o.mois||!o.nom){toast('⚠️ Mois et nom sont obligatoires','wr');return}
+  if(MOUVEMENTS.some(x=>mvCle(x)===mvCle(o))){toast('Ce mouvement existe déjà','wr');return}
+  MOUVEMENTS.push(o);mvMois=o.mois;rendreMouv();toast('📅 Mouvement ajouté','ok');
+}
+function mvSupprimer(i){
+  const o=MOUVEMENTS[i];if(!o||!confirm('Supprimer ce mouvement ?\n'+TYPES_MV[o.type]+' — '+o.nom+' ('+moisLib(o.mois)+')'))return;
+  MOUVEMENTS.splice(i,1);if(!MOUVEMENTS.some(x=>x.mois===mvMois))mvMois='';rendreMouv();
+}
+function detecterMouvements(avant){
+  if(!avant||!avant.length||!DONNEES.length)return;
+  const pers=L=>{const m={};L.filter(p=>!estVacant(p)).forEach(p=>m[cle(p.nom)]=p);return m};
+  const a=pers(avant), n=pers(DONNEES), r=[];
+  Object.keys(n).forEach(k=>{const p=n[k];
+    if(!a[k])r.push({type:'arrivee',nom:p.nom,fonction:p.fonction,direction:p.direction,unite:p.unite||p.service,ok:true});
+    else{const x=a[k];
+      if(x.direction!==p.direction||x.service!==p.service||(x.unite||'')!==(p.unite||''))
+        r.push({type:'interne',nom:p.nom,fonction:p.fonction,direction:p.direction,unite:p.unite||p.service,ok:true,
+          note:'de '+[x.direction,x.unite||x.service].filter(Boolean).join(' › ')+' vers '+[p.direction,p.unite||p.service].filter(Boolean).join(' › ')});}});
+  Object.keys(a).forEach(k=>{if(!n[k]){const p=a[k];
+    r.push({type:'depart',nom:p.nom,fonction:p.fonction,direction:p.direction,unite:p.unite||p.service,ok:true})}});
+  if(!r.length)return;
+  const ordre={arrivee:0,depart:1,interne:2};r.sort((x,y)=>ordre[x.type]-ordre[y.type]||x.nom.localeCompare(y.nom,'fr'));
+  mvDetect={mois:moisCourant(),L:r};mvMois='';rendreMouv();ouvrir('mMouv');
+}
+function mvValiderDetect(){
+  const mois=(mvDetect.mois||'').trim();if(!mois){toast('⚠️ Indiquer le mois','wr');return}
+  let k=0;mvDetect.L.filter(x=>x.ok).forEach(x=>{
+    const o={mois:mois,type:x.type,nom:x.nom,fonction:x.fonction||'',direction:x.direction||'',unite:x.unite||'',note:x.note||''};
+    if(!MOUVEMENTS.some(y=>mvCle(y)===mvCle(o))){MOUVEMENTS.push(o);k++}});
+  mvDetect=null;mvMois=mois;rendreMouv();toast('📅 '+k+' mouvement'+(k>1?'s':'')+' enregistré'+(k>1?'s':''),'ok');
+}
+function mvTries(){return MOUVEMENTS.slice().sort((a,b)=>b.mois.localeCompare(a.mois)||a.type.localeCompare(b.type)||a.nom.localeCompare(b.nom,'fr'))}
+function mvExpCSV(){
+  const C=['mois','type','nom','fonction','direction','unite','note'];
+  tel(new Blob(['﻿'+C.join(';')+'\n'+mvTries().map(o=>C.map(c=>csvEsc(c==='type'?TYPES_MV[o.type]:(o[c]||''))).join(';')).join('\n')+'\n'],
+    {type:'text/csv;charset=utf-8;'}),'mouvements_OCBA_'+horodate()+'.csv');toast('📄 '+MOUVEMENTS.length+' mouvements exportés','ok');
+}
+function mvExpJSON(){
+  tel(new Blob([JSON.stringify(mvTries())],{type:'application/json'}),'trombinoscope_mouvements.json');toast('💾 JSON des mouvements exporté','ok');
+}
+function mvImpJSON(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{try{
+    const d=JSON.parse(ev.target.result);if(!Array.isArray(d))throw 0;let k=0;
+    d.forEach(o=>{if(o&&o.mois&&o.nom&&TYPES_MV[o.type]&&!MOUVEMENTS.some(y=>mvCle(y)===mvCle(o))){MOUVEMENTS.push(o);k++}});
+    mvMois='';mouvements();toast('✅ '+k+' mouvement'+(k>1?'s':'')+' ajouté'+(k>1?'s':''),'ok');
+  }catch(err){toast('⚠️ JSON invalide','wr')}};
+  r.readAsText(f);e.target.value='';
+}
+
 /* ---------- EXPORTS ---------- */
 const COLS=['nom','fonction','direction','service','unite','uo','chef','affectation','tel','email','sexe','statut','hierarchie'];
 function ligneCSV(p){return COLS.map(c=>csvEsc(c==='hierarchie'?chemin(p).join(' › '):(c==='statut'?(p.statut||'pourvu'):(p[c]||'')))).join(';')}
@@ -926,6 +1071,7 @@ function expHTML(avecDonnees){
   let h=document.documentElement.outerHTML;
   /* « < » écrit \u003c : aucune donnée ne peut fermer le bloc */
   h=h.replace(/(<script type="application\/json" id="donnees">)[\s\S]*?(<\/script>)/, (m,a,b)=>a+(avecDonnees?JSON.stringify(DONNEES).replace(/</g,'\\u003c'):'[]')+b);
+  h=h.replace(/(<script type="application\/json" id="mouvements">)[\s\S]*?(<\/script>)/, (m,a,b)=>a+(avecDonnees?JSON.stringify(MOUVEMENTS).replace(/</g,'\\u003c'):'[]')+b);
   tel(new Blob(['<!DOCTYPE html>\n'+h],{type:'text/html;charset=utf-8'}),
       avecDonnees?('trombinoscope_OCBA_'+horodate()+'.html'):'trombinoscope_vierge.html');
   fermer('mExport');
@@ -1059,6 +1205,7 @@ function preparerCSV(rows){
 }
 function appliquerCSV(remplace){
   if(!csvTmp)return;
+  const avant=instantane();
   const ancPhoto={};DONNEES.forEach(p=>{if(p.photo)ancPhoto[cle(p.nom)]=p.photo});
   if(remplace){
     DONNEES=csvTmp.map((p,i)=>Object.assign({id:i+1,photo:ancPhoto[cle(p.nom)]||'',ordre:i},p));
@@ -1071,7 +1218,7 @@ function appliquerCSV(remplace){
     });
   }
   csvTmp=null;$('csvApercu').innerHTML='';fermer('mImport');
-  majFiltres();compter();rendre();toast('✅ Annuaire mis à jour — vos notes sont intactes','ok');
+  majFiltres();compter();rendre();toast('✅ Annuaire mis à jour — vos notes sont intactes','ok');detecterMouvements(avant);
 }
 let phoTmp=[];
 function chargePhotos(e){
@@ -1108,8 +1255,9 @@ function chargeJSON(e){
     const arr=Array.isArray(d)?d:(Array.isArray(d.people)?d.people:null);
     if(!arr)throw 0;
     if(DONNEES.length&&!confirm('Remplacer l\'annuaire par '+arr.length+' fiches ?\n(Vos notes personnelles sont conservées.)'))return;
+    const avant=instantane();
     DONNEES=arr.map((p,i)=>Object.assign({id:p.id||i+1,affectation:'',statut:'',photo:'',unite:'',uo:'',chef:'',tel:'',email:'',sexe:'',gen:0,ordre:i},p));
-    fermer('mImport');majFiltres();compter();rendre();toast('✅ '+arr.length+' fiches chargées','ok');
+    fermer('mImport');majFiltres();compter();rendre();toast('✅ '+arr.length+' fiches chargées','ok');detecterMouvements(avant);
   }catch(err){toast('⚠️ JSON invalide','wr')}};
   r.readAsText(f);e.target.value='';
 }
@@ -1597,6 +1745,7 @@ function rendre3D(L){
    ================================================================ */
 (function(){
   var VERSIONS = [
+    {"date": "08.12.2026", "objet": "trombinoscope", "version": "v3.3", "titre": "Arrivées et départs, suivi mensuel", "points": ["Nouveau bouton « Mouvements » : tableau mois par mois des arrivées, des départs et des mouvements internes, avec le solde, puis le détail du mois choisi.", "À l'import d'un annuaire (JSON ou CSV), l'outil compare avec l'annuaire précédent et propose la liste des arrivées, départs et changements d'unité : on choisit le mois, on décoche les faux positifs, on valide.", "Ajout manuel d'un mouvement en mode administration ; export CSV et JSON des mouvements, import du JSON.", "Les mouvements sont embarqués dans l'outil complet exporté. Historique de septembre à décembre 2026 reconstitué depuis les rapports."]},
     {"date": "13.10.2026", "objet": "trombinoscope", "version": "v3.2", "titre": "Numéro de version et historique", "points": ["Le pied de page porte le numéro de version de l'outil ; un clic dessus ouvre cet historique, comme dans les autres outils OCBA.", "L'historique affiché est le même partout : « Cet outil » ne montre que le trombinoscope, « Tous les outils » montre les cinq."]},
     {"date": "12.10.2026", "objet": "trombinoscope", "version": "v3.1", "titre": "Organigramme du 01.10.2026", "points": ["Chaque fiche a été comparée à sa case dans l'organigramme d'octobre : 289 → 294 fiches (270 personnes, 24 postes vacants).", "Mutations vers la DPTE (cinq personnes) et nouveau Pôle spécialistes techniques (cinq personnes) ; une mutation vers la DRT.", "Les neuf responsables de secteur de la DPTE deviennent « Chef / Cheffe de projets » ; le Secteur projets DRT 6 disparaît au profit du Secteur portefeuille 9.", "Deux départs : un poste devenu vacant, une fiche supprimée."]},
     {"date": "12.10.2026", "objet": "trombinoscope", "version": "v3.0", "titre": "Cinquième vue : organigramme 3D", "points": ["La hiérarchie en arbre conique navigable : une unité est un plateau, ses sous-unités se répartissent en cercle au niveau du dessous, les personnes forment une couronne autour de leur unité.", "Seule la branche ouverte est dépliée. Un clic sur une unité la déplie et y amène la caméra, un clic sur un visage ouvre la fiche ; glisser pour pivoter, molette pour zoomer, Échap pour revenir à la vue d'ensemble.", "Canvas 2D et projection perspective écrits à la main : aucune librairie 3D, aucune requête réseau.", "Le CSV est régénéré depuis le JSON : la désynchronisation signalée en septembre est résorbée."]},
@@ -1767,7 +1916,8 @@ function imprimer(){window.print()}
 const ACTIONS={ouvrir,fermer,rendre,majServices,basculeFiltreNotes,basculeVacants,setVue,fiche,plier,majNote,basculeTag,naviguer,
   ongletNotes,ouvrirNotes,ajouterTag,renommerTag,supprimerTag,resetTags,exportNotes,importNotes,effacerNotes,quizStart,quizRep,stats,listeSansPhoto,
   expCSV,modeleCSV,expJSON,expHTML,basculeAdmin,verifPass,viderDonnees,fEdition,chargePhoto,enregistrer,supprimer,ongl,chargeCSV,appliquerCSV,
-  chargePhotos,appliquerPhotos,chargeJSON,vers3D,reset3D,tout3D,auto3D,zoom3D,cliquer,imprimer};
+  chargePhotos,appliquerPhotos,chargeJSON,vers3D,reset3D,tout3D,auto3D,zoom3D,cliquer,imprimer,
+  mouvements,mvChoisir,mvDate,mvCoche,mvIgnorer,mvAjouter,mvSupprimer,mvValiderDetect,mvExpCSV,mvExpJSON,mvImpJSON};
 function executerActions(texte,el,ev){
   const re=/\s*([A-Za-z_$][\w$]*)\(((?:'[^']*'|"(?:[^"\\]|\\.)*"|[^()'"])*)\)\s*(?:;|$)/y;
   let i=0,m;
