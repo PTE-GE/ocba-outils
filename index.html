@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LlTdI1TlmsjDGP2mluzBlZe6uSOWwyJugc4qWDIeI/w=' 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-cwtCwi0M6+njQZWF8TH2c11WeFvyJrqMrDD5KVa+qyg=' 'sha256-CMvS4tNJgvAm2MfK3dIdTTCLb7v7HoK8q5WOF2ZT+5E=' 'sha256-wFU+YtlkvB1t6jYMFotiIc+dIfmOrRaBEtrkadHeEJ8=' 'sha256-rEr8GdzAmsgoGkol+o/SOWBsCzaKYCOFERM/WVnoTec=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-a+JZOw2WmJ7OQ97zk+W2SsHQRKvpRLTHPqu9DwjJcYk=' 'sha256-O+TBgyHhDP3FlR9tIx9XeKZlTeRCgCsoluRcRvXmFDc=' 'sha256-7H993rOoi0zcqkPQhShkDOM8P+DNTbD1fcjogazPU00=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI=' 'sha256-2CwhOOLMsD9Eq/QgxJjp4f3r4fx7sJ6CwsoLvSYrZP0='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LlTdI1TlmsjDGP2mluzBlZe6uSOWwyJugc4qWDIeI/w=' 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-cwtCwi0M6+njQZWF8TH2c11WeFvyJrqMrDD5KVa+qyg=' 'sha256-nUfW2208gHY/XEuarxI1gCEeU6v7+8Y5UGtbtxhBITk=' 'sha256-wFU+YtlkvB1t6jYMFotiIc+dIfmOrRaBEtrkadHeEJ8=' 'sha256-rEr8GdzAmsgoGkol+o/SOWBsCzaKYCOFERM/WVnoTec=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-rrZhy/z7T40/t2UmEqfv0kJgkPqLpzBPAhPJhXNvv50=' 'sha256-O+TBgyHhDP3FlR9tIx9XeKZlTeRCgCsoluRcRvXmFDc=' 'sha256-6zMIBvo7kwUMfc7IGzVrjRrXIQmINfjFphnjVJoS5hI=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI=' 'sha256-2CwhOOLMsD9Eq/QgxJjp4f3r4fx7sJ6CwsoLvSYrZP0='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>
 /* <PTE-MODULE pte-ocba.js> — source : 00_Design-System/pte-ocba.js, recopiée par 00_Design-System/build/integrer-modules.py ; ne pas modifier ici */
 /* ============================================================================
@@ -3911,6 +3911,8 @@ var PTE_COMMUN = (function () {
      plus ancienne des vingt sort ; l'historique complet est dans 00_Contexte/Versioning_PTE.md,
      ce que dit le pied de la fenêtre. Une entrée ne sort qu'une fois écrite dans ce journal. */
   var VERSIONS = [
+    {"date": "09.12.2026", "objet": "priorisation", "version": "v2.62", "titre": "Coût du CO₂ : la chaufferie seule", "points": ["Coût à l’unité du CO₂ : seul le lot chaufferie (changement de combustible) lui est imputé ; l’enveloppe et la technique n’y entrent plus. Avec la convention OCBA (renouvelables = 0 CO₂), le gain vient du changement de combustible.", "IDC : enveloppe + chaufferie + technique, inchangé. CO₂ et renouvelable partagent désormais le même montant (la chaufferie).", "Sous-site sans lot chaufferie : montant complet du menu « Montants », signalé ⊕, comme avant."]},
+    {"date": "09.12.2026", "objet": "revue", "version": "v0.81", "titre": "Enveloppe : sobriété seule", "points": ["Apport aux objectifs : l’enveloppe sert la sobriété (IDC) ; le CO₂ n’est plus porté que par la chaufferie, comme dans Prioriser."]},
     {"date": "07.12.2026", "objet": "accueil", "version": "v1.48", "titre": "Formation vidéo", "points": ["« ? » : un bloc « Formation vidéo » en tête donne la page de la formation, sur le réseau de l’État (S:\\UO8057\\14_Projets\\Outil_Pilotage_PTE\\Formation) : bouton « Copier l’adresse de la formation », à coller dans la barre d’adresse du navigateur (un navigateur n’ouvre pas un fichier du réseau depuis une page web).", "Prioriser › Classement › Instantanés : « Instantané », « Comparer avec… » et « Supprimer » fonctionnent de nouveau (ils restaient sans effet depuis le regroupement des commandes)."]},
     {"date": "06.12.2026", "objet": "accueil", "version": "v1.47", "titre": "Description des risques", "points": ["Suivre › Portefeuille › Matrice et radar des risques : la liste d’une case ou d’une catégorie montre la sous-catégorie de chaque risque ; sa description s’affiche au survol et en dépliant la ligne (avec la mesure), « Tout déplier » ouvre toutes les lignes.", "Fiche projet › Risques ouverts : même chose, avec une colonne « Catégorie › sous-catégorie » ; les risques ouverts hors du top 3 sont dans un bloc replié (absent de l’impression)."]},
     {"date": "06.12.2026", "objet": "revue", "version": "v0.80", "titre": "Risques : description et sous-catégorie", "points": ["Fiche projet › Risques ouverts : lignes dépliables (description, mesure, sous-catégorie), description au survol, bloc « Les n autres risques ouverts ».", "Matrice et radar des risques (Portefeuille) : liste des risques avec sous-catégorie, description au survol et ligne dépliable."]},
@@ -3929,8 +3931,6 @@ var PTE_COMMUN = (function () {
     {"date": "19.11.2026", "objet": "simulation", "version": "v3.30", "titre": "Durée de vie : 25 ans", "points": ["Coût du kWh économisé calculé sur 25 ans (au lieu de 40), comme Prioriser."]},
     {"date": "19.11.2026", "objet": "revue", "version": "v0.76", "titre": "Allègement : mode revue retiré ; Partager ; Délais", "points": ["Mode revue retiré ; « Performance coût et planning » devient « Cohérence coût et planning ».", "Organigramme : libellés courts communs aux projets et aux lignes XXXX (détail au survol) ; coche « nécessaire » épaissie, sablier « à temporiser » en vert.", "Délais : la fin ré-estimée compte comme un jalon, plus de glissement depuis la fin initiale. Dépenses : orange de 5 à 10 % de dépassement, rouge au-delà de 10 % (avant 15 %).", "« À compléter » : diagnostic polluants retiré (simple information) ; bouton Partager : fichier CSV joint et court message d’instructions (Outlook ou Mail)."]},
     {"date": "19.11.2026", "objet": "revue", "version": "v0.75", "titre": "Colonne retirée du classeur", "points": ["Ne cherche plus la colonne « Statut consolidation », supprimée de Plan_PTE le 18.11 ; aucun affichage ne s’en servait."]},
-    {"date": "19.11.2026", "objet": "priorisation", "version": "v2.57", "titre": "Colonnes retirées du classeur", "points": ["Ne cherche plus sept colonnes supprimées de Plan_PTE le 18.11 (IDE projeté, part renouvelable actuelle et après projet, montants DD engagé et prévu, type et surface brute de toiture) ; aucune n’était exploitée, les résultats ne changent pas."]},
-    {"date": "18.11.2026", "objet": "revue", "version": "v0.74", "titre": "« À compléter » suit les filtres", "points": ["La carte « À compléter » de Sémaphores suit le fil d’Ariane et tous les filtres (RP, statut, type, phase SIA, recherche) : un projet terminé exclu par le filtre de statut n’y figure plus.", "Le courriel, l’export CSV, le taux de réponse et la tuile « Questions soldées » portent sur les mêmes projets."]},
   ];
   /* 16.11.2026 (chef de projet PTE) : noms des vues de la page unique ; le Trombinoscope, projet indépendant, sort de cet historique */
   var OBJETS_VER = { accueil: 'Tableau de bord', priorisation: 'Prioriser', simulation: 'Simulation',
@@ -15228,8 +15228,11 @@ const OBJ_PARTAGES=['co2','ren','elec','eau'];
    COÛT PAR LOT — montants des colonnes de lots  (03.09.2026, revu le 21.10.2026)
    Décision du chef de projet PTE du 21.10.2026 : le coût imputé à chaque objectif est la
    somme des lots qui le produisent, lus tels quels dans Plan_PTE :
-     CO₂, thermique, IDC (et CEE) ← enveloppe + chaufferie + technique
+     thermique, IDC (et CEE)      ← enveloppe + chaufferie + technique
                                      (colonnes BS + BT + BU)
+     CO₂                          ← chaufferie (BT) seule — décision du chef de projet PTE du 09.12.2026 :
+                                     avec la convention OCBA (renouvelables = 0 CO₂), le gain CO₂ vient du
+                                     changement de combustible ; l'enveloppe en gonflerait le coût à l'unité
      renouvelable                 ← chaufferie (BT)
      électricité                  ← électricité (BV)
      eau                          ← eau (BW)
@@ -15239,7 +15242,7 @@ const OBJ_PARTAGES=['co2','ren','elec','eau'];
    signalé par la pastille ⊕. En mode « Hors chiffrage », les lots sont ignorés.
    ================================================================ */
 const LOTS=['lotEnv','lotChauf','lotTech','lotElec','lotEau'];
-const LOTS_OBJ={co2:['lotEnv','lotChauf','lotTech'],th:['lotEnv','lotChauf','lotTech'],
+const LOTS_OBJ={co2:['lotChauf'],th:['lotEnv','lotChauf','lotTech'],
                 idc:['lotEnv','lotChauf','lotTech'],cee:['lotEnv','lotChauf','lotTech'],
                 ren:['lotChauf'],elec:['lotElec'],eau:['lotEau']};
 /* Montant à imputer à un objectif : somme de ses lots. null quand ils ne sont
@@ -15482,7 +15485,7 @@ function servisChip(id,key){
      lots. Pastille de partage inutile. */
   const R=(typeof OBJRANK!=='undefined'&&OBJRANK&&OBJRANK[key])?OBJRANK[key]:null;
   const it=R?R.items.find(function(x){return x.id===id}):null;
-  if(it&&it.lot)return '<span class="lot-chip" title="Coût par lot : le montant affiché est la somme des lots de Plan_PTE qui produisent ce gain (CO₂, IDC : enveloppe + chaufferie + technique ; renouvelable : chaufferie ; électricité ; eau), pas le montant complet de l\'intervention.">⊟</span>';
+  if(it&&it.lot)return '<span class="lot-chip" title="Coût par lot : le montant affiché est la somme des lots de Plan_PTE qui produisent ce gain (IDC : enveloppe + chaufferie + technique ; CO₂ et renouvelable : chaufferie ; électricité ; eau), pas le montant complet de l\'intervention.">⊟</span>';
   const n=servisPar()[id]||0;
   if(n<2)return'';
   return '<span class="srv-chip" title="Le même montant est imputé à '+n+' classements : '+
@@ -16148,8 +16151,8 @@ function partageNote(key){
   const cov=lotsCouverture();
   const covTxt=cov.n?('<br>⊟ <b>'+cov.n+' sous-site(s) sur '+cov.tot+'</b> portent déjà des coûts par lot '+
       '(enveloppe, chaufferie, technique, électricité, eau) : pour ceux-là, le coût affiché est la part du montant '+
-      'qui revient à l\'objectif : CO₂ et IDC = enveloppe + chaufferie + technique ; renouvelable = chaufferie ; '+
-      'électricité et eau = leur lot. CO₂ et IDC partagent donc le même montant.')
+      'qui revient à l\'objectif : IDC = enveloppe + chaufferie + technique ; CO₂ et renouvelable = chaufferie ; '+
+      'électricité et eau = leur lot. CO₂ et renouvelable partagent donc le même montant.')
     :('<br>⊟ <b>Aucun sous-site</b> ne porte encore de coûts par lot. Les cinq colonnes '+
       '<code>Coût lot enveloppe [CHF]</code>, <code>Coût lot chaufferie [CHF]</code>, <code>Coût lot technique [CHF]</code>, '+
       '<code>Coût lot électricité [CHF]</code> et <code>Coût lot eau [CHF]</code> '+
@@ -26490,8 +26493,9 @@ body.night :where(#vue-revue,.pte-rv) img,body.night :where(#vue-revue,.pte-rv) 
   /* 03.12.2026 (chef de projet PTE : « programme exemplaire ») : l'enveloppe et la technique CVS servent la SOBRIÉTÉ (« sob ») —
      baisser d'abord le besoin de chaleur, puis le décarboner. Critère lu à l'import, sans dépendre de Prioriser : l'IDC du
      sous-site face au plafond légal (450 MJ), à l'exigence 2030 et à l'exigence 2050, et l'état du bâtiment (orgSobriete).
-     Le CO₂ (et l'électricité pour la technique) s'y ajoutent : l'état retenu est le meilleur des objectifs servis. */
-  var ORG_LOT_OBJ = { idc: ['sob', 'co2'], chaufferie: ['co2', 'ren'], technique: ['sob', 'elec'], lumiere: ['elec'], eau: ['eau'], pv: ['pv'] };
+     L'électricité s'y ajoute pour la technique : l'état retenu est le meilleur des objectifs servis.
+     09.12.2026 (chef de projet PTE) : le CO₂ n'est porté que par la chaufferie, comme le coût CO₂ de Prioriser (LOTS_OBJ). */
+  var ORG_LOT_OBJ = { idc: ['sob'], chaufferie: ['co2', 'ren'], technique: ['sob', 'elec'], lumiere: ['elec'], eau: ['eau'], pv: ['pv'] };
   var ORG_APPORT = [
     { k: 'f', cls: 'oxa-f', lib: 'Nécessaire à l’objectif 2030' },
     { k: 'u', cls: 'oxa-u', lib: 'Chaque gain compte (objectif hors de portée, sortir du fossile, ou trajectoire 2050)' },
