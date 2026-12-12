@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LlTdI1TlmsjDGP2mluzBlZe6uSOWwyJugc4qWDIeI/w=' 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-qqehA0dQF8pdNonbw1nlKDCVFGhwiUGM8E+ITKl06QU=' 'sha256-MuYkQxEEjoyuW6phINRP1s50Dv2+iMyAfaTU0nfTsCk=' 'sha256-wFU+YtlkvB1t6jYMFotiIc+dIfmOrRaBEtrkadHeEJ8=' 'sha256-rEr8GdzAmsgoGkol+o/SOWBsCzaKYCOFERM/WVnoTec=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-Qc+LFyFr5KTl6efeQ1GUphEBgzggn2Vw9LV9Wo1rG2I=' 'sha256-ypNp9TOJwqiHFf/VXjCFd0utrZw+o/Ekeesj5DOoDFY=' 'sha256-pOf7giU8hnCG+7Dd7pfUyse+p13Vzv1wP+eV2u5FxKk=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI=' 'sha256-w4EIucoA4FChNkm6Nn7GD5l5bYU3IyWKGpxQfVB+Xyw='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LlTdI1TlmsjDGP2mluzBlZe6uSOWwyJugc4qWDIeI/w=' 'sha256-WBMg256sdH1gUmD5ZPEP9EIAB+v9nG90cVVuLa5tn2g=' 'sha256-SpR/L6rrmNFcJdwmqdDgw4FzjsyVV0IzuGH0AWOb1oI=' 'sha256-3zaSv54jfnoLmOfY/UGi/82bSp5iKuo9zf4eVGggEIM=' 'sha256-Y73TmEYWJ7xgR5VUGzh5mDLTHEjTLNZqzxdLYBHp/A4=' 'sha256-wFU+YtlkvB1t6jYMFotiIc+dIfmOrRaBEtrkadHeEJ8=' 'sha256-rEr8GdzAmsgoGkol+o/SOWBsCzaKYCOFERM/WVnoTec=' 'sha256-dXMhz01Z28QGkzkHpjpzVt3wVjq2iqU1AsFqJC8wiWk=' 'sha256-ZosQVYhkV1L4nmHmtIYUMr8unrzaefOCKLdU3Dvsj6A=' 'sha256-4UG4j2gIQH2foS7uijuTm413gj2q2tn6RED6VcZcgiA=' 'sha256-pOf7giU8hnCG+7Dd7pfUyse+p13Vzv1wP+eV2u5FxKk=' 'sha256-S8IZr2RLVpRFH57GfMZUH9KWfM4Xqp2907SF0ct/Tu4=' 'sha256-uI+hvjAT2SimUIMeO5Yf8Vyur59MRaSdJbsI1+TIUCY=' 'sha256-hw06L8mhfE/BqNCsbO6SNQOvpCWSBUgLQxkvfheo4TI=' 'sha256-w4EIucoA4FChNkm6Nn7GD5l5bYU3IyWKGpxQfVB+Xyw='; style-src 'unsafe-inline'; connect-src https://mac-mini.tail6df2ea.ts.net https://nominatim.openstreetmap.org; img-src data: https://server.arcgisonline.com https://wmts.geo.admin.ch https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>
 /* <PTE-MODULE pte-ocba.js> — source : 00_Design-System/pte-ocba.js, recopiée par 00_Design-System/build/integrer-modules.py ; ne pas modifier ici */
 /* ============================================================================
@@ -2597,6 +2597,102 @@ var PTE_CONTRAT = (function () {
   }
   function round(v, d) { var p = Math.pow(10, d == null ? 6 : d); return Math.round(v * p) / p; }
 
+  /* ---------- Réseau thermique, état du bâtiment, contacts (11.12.2026, audit des données) ----------
+     Données déjà présentes dans le classeur ou dans ImmOBA, jusqu'ici non lues. Aucune n'entre dans un calcul :
+     elles éclairent la fiche du sous-site et les contrôles de cohérence. */
+  /* « 0 », « --- », « Inexistant » : rien de renseigné */
+  function txtRts(v) { var t = txt(v); return (t == null || t === '0' || /^inexistant$/i.test(t)) ? null : t; }
+  /* Planification RTS du site -> classe : « raccorde » (déjà raccordé), « zone » (raccordable, à une date ou à planifier),
+     « hors » (hors zone). Planification absente ou illisible : repli sur « RTS in / out » (In = zone, Out = hors). */
+  function classeRts(p, io) {
+    var t = String(p || '').toLowerCase();
+    if (/hors\s*zone/.test(t)) return 'hors';
+    if (/raccordable/.test(t)) return 'zone';
+    if (/raccord[ée]/.test(t) && !/non\s*raccord/.test(t)) return 'raccorde';
+    if (/d[eè]s\s*20\d\d|\b20\d\d\b|zone\s*rts|planif/.test(t)) return 'zone';
+    var i = String(io || '').trim().toLowerCase();
+    return i === 'in' ? 'zone' : i === 'out' ? 'hors' : null;
+  }
+  function rtsDe(io, planning, solution, chaufferie, raccordement) {
+    var r = { inout: txtRts(io), planning: txtRts(planning), solution: txtRts(solution), chaufferie: txtRts(chaufferie), raccordement: txtRts(raccordement) };
+    if (!r.inout && !r.planning && !r.solution && !r.chaufferie && !r.raccordement) return null;
+    r.classe = classeRts(r.planning, r.inout);
+    var a = String(r.planning || '').match(/\b(20\d\d)\b/); r.annee = a ? +a[1] : null;   /* « Dès 2030 » -> 2030 */
+    return r;
+  }
+  /* « nom\n0\nadresse » : une ligne par information, les « 0 » de remplissage retirés */
+  function lignes(v) { var t = txt(v); if (t == null) return null; var l = t.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) { return x && x !== '0'; }); return l.length ? l : null; }
+  function contactsDe(tech, admin, ste) {
+    var c = { gerantTechnique: txtRts(tech), gerantAdministratif: txtRts(admin), ste: lignes(ste) };
+    return (c.gerantTechnique || c.gerantAdministratif || c.ste) ? c : null;
+  }
+  function batimentDe(annee, etat, embNc, embSurf, vitrage, fenetres) {
+    var a = num(annee); if (a == null) { var m = String(annee == null ? '' : annee).match(/\b(19|20)\d{2}\b/); a = m ? +m[0] : null; }
+    if (a != null && (a < 1900 || a > 2100)) a = null;
+    var b = { anneeChauffage: a, etatChauffage: txtRts(etat), embNonConformes: num(embNc), embSurface: num(embSurf), vitrage: txtRts(vitrage), fenetres: txtRts(fenetres) };
+    if (b.embNonConformes != null && b.embNonConformes <= 0) b.embNonConformes = null;
+    if (b.embSurface != null && b.embSurface <= 0) b.embSurface = null;
+    return (b.anneeChauffage != null || b.etatChauffage || b.embNonConformes != null || b.vitrage || b.fenetres) ? b : null;
+  }
+  /* Âge à partir duquel une production de chaleur est en fin de vie (durée de vie usuelle d'une chaudière : 20 à 25 ans) */
+  var AGE_FIN_DE_VIE = 25;
+  /* Règle du chef de projet PTE (11.12.2026) : une production de chaleur posée après 2020 n'est pas à remplacer avant
+     2037 ; la substitution attendue est « == » (maintien). */
+  var ANNEE_PRODUCTION_RECENTE = 2020, ANNEE_REMPLACEMENT_RECENTE = 2037;
+  /* Règle du chef de projet PTE (11.12.2026) : sous 50 kW, pas de raccordement au réseau proposé (seuil d'obligation
+     genevois). Puissance estimée = chaleur annuelle ÷ 2 000 heures à pleine puissance, comme dans Prioriser. */
+  var SEUIL_CAD_KW = 50, H_PLEINE_PUISSANCE = 2000;
+  function puissanceEstimee(kwhAn) { return (kwhAn != null && kwhAn > 0) ? kwhAn / H_PLEINE_PUISSANCE : null; }
+  function estFossile(a) { return /gaz|mazout|fioul|fuel|huile/i.test(String(a || '')) && !/biogaz/i.test(String(a || '')); }
+  function estReseau(a) { return /\bcad|geni|g[ée]nil|g[ée]niterre|cadiom|rts|r[ée]seau/i.test(String(a || '')); }
+  function estPac(a) { return /\bpac\b|pompe/i.test(String(a || '')); }
+  /* Contrôle de la substitution prévue contre la planification du réseau, la puissance et l'âge de la production.
+     e : { substitution, agent, rts, batiment, puissance (kW, facultative) } ; anneeRef : année de référence (défaut :
+     année courante). Rend { proposition, alertes: [{ niveau: 'attention'|'info', texte }] } — jamais d'erreur pour une
+     donnée absente. */
+  function coherenceChaleur(e, anneeRef) {
+    e = e || {}; var al = [], prop = null;
+    var sub = String(e.substitution || '').trim(), rts = e.rts || null, bat = e.batiment || null, k = rts ? rts.classe : null;
+    var pl = rts && rts.planning ? ' (réseau thermique : « ' + rts.planning + ' »)' : '';
+    var inconnue = !sub || /^\?+$/.test(sub) || sub === '---';
+    var meme = sub === '==' || /^(rien|maintien)/i.test(sub);
+    var fossile = estFossile(e.agent), reseauActuel = estReseau(e.agent);
+    var an = bat && bat.anneeChauffage != null ? bat.anneeChauffage : null;
+    var recente = an != null && an > ANNEE_PRODUCTION_RECENTE;
+    var pw = e.puissance != null && isFinite(e.puissance) ? e.puissance : null, petit = pw != null && pw < SEUIL_CAD_KW;
+    var kw = pw != null ? Math.round(pw) + ' kW' : '';
+    if (inconnue && recente) {
+      prop = '==';
+      al.push({ niveau: 'attention', texte: 'Substitution non renseignée — proposition : « == » (production de chaleur de ' + an + ', pas de remplacement à prévoir avant ' + ANNEE_REMPLACEMENT_RECENTE + ').' });
+    } else if (inconnue && k) {
+      prop = k === 'hors' ? 'pompe à chaleur ou bois (hors zone du réseau)'
+        : (k === 'raccorde' && reseauActuel) ? 'maintien du raccordement au réseau'
+        : petit ? 'pompe à chaleur ou bois (puissance estimée à ' + kw + ', sous le seuil de ' + SEUIL_CAD_KW + ' kW : pas de raccordement)'
+        : k === 'raccorde' ? 'raccordement au réseau, déjà présent sur le site'
+        : 'raccordement au réseau';
+      al.push({ niveau: 'attention', texte: 'Substitution non renseignée — proposition d’après le réseau thermique : ' + prop + pl + '.' });
+    } else if (meme && fossile && !recente && !petit && k === 'zone') {
+      al.push({ niveau: 'attention', texte: 'Maintien du chauffage fossile prévu, alors que le site est raccordable au réseau thermique' + pl + '.' });
+    } else if (meme && fossile && !recente && !petit && k === 'raccorde') {
+      al.push({ niveau: 'attention', texte: 'Maintien du chauffage fossile prévu, alors que le site est déjà raccordé au réseau thermique' + pl + '.' });
+    } else if (!inconnue && !meme) {
+      if (estReseau(sub) && k === 'hors') al.push({ niveau: 'attention', texte: 'Raccordement au réseau prévu, mais le site est hors zone du réseau thermique' + pl + '.' });
+      else if (estPac(sub) && k === 'raccorde') al.push({ niveau: 'attention', texte: 'Pompe à chaleur prévue, mais le site est déjà raccordé au réseau thermique' + pl + '.' });
+      else if (estPac(sub) && k === 'zone' && !petit) al.push({ niveau: 'info', texte: 'Pompe à chaleur prévue, alors que le site est raccordable au réseau thermique' + pl + ' — vérifier le choix.' });
+      if (recente) al.push({ niveau: 'info', texte: 'Production de chaleur de ' + an + ' : pas de remplacement à prévoir avant ' + ANNEE_REMPLACEMENT_RECENTE + ' ; la substitution prévue (« ' + sub + ' ») peut attendre.' });
+    }
+    var ref = anneeRef || new Date().getFullYear();
+    var age = an != null ? ref - an : null;
+    var vetuste = !!(bat && /v[ée]tuste/i.test(bat.etatChauffage || ''));
+    if (fossile && !recente && ((age != null && age >= AGE_FIN_DE_VIE) || vetuste)) {
+      var quand = age != null ? 'de ' + an + ' (' + age + ' ans' + (vetuste ? ', vétuste' : '') + ')' : 'vétuste';
+      if (inconnue || meme) al.push({ niveau: 'attention', texte: 'Production de chaleur fossile ' + quand + ' en fin de vie, sans substitution décidée.' });
+      else al.push({ niveau: 'info', texte: 'Production de chaleur fossile ' + quand + ' en fin de vie : fenêtre pour la substitution prévue (« ' + sub + ' »).' });
+      if (k === 'zone' && !petit && rts.annee && rts.annee > ref) al.push({ niveau: 'info', texte: 'Le réseau thermique n’arrive qu’en ' + rts.annee + ' : prévoir une solution transitoire pour la production de chaleur.' });
+    }
+    return { proposition: prop, alertes: al };
+  }
+
   /* Feuille par nom normalisé. */
   function feuille(sheets, nom) {
     if (!sheets) return null;
@@ -2860,13 +2956,22 @@ var PTE_CONTRAT = (function () {
       tagLum: col(idx, ['Tag Plan Lumière', 'Tag Plan Lumiere']),   /* 17.11.2026 : Plan lumière */
       politique: col(idx, ['Politique publique_AB', 'Politique publique']) };
     /* Colonne facultative, tenue hors de C pour ne pas toucher au contrôle à l'import (29.09.2026) :
-       gain d'eau ESTIMÉ par l'audit eau (fichier Tableau_suivi_conso_O, requête Gains_Eau_O),
+       gain d'eau ESTIMÉ par l'audit eau (requête Gains_Eau_O : suivi CECB+, colonne « Economie d'eau projetées », depuis le 11.12.2026 ; avant : Tableau_suivi_conso_O),
        gain du site ventilé au sous-site au prorata de la SRE par le classeur lui-même. */
     var jGainEauEst = col(idx, ['Gain Eau estimé [m3/an]', 'Gain Eau estimé']);
     /* Colonne facultative (06.10.2026, demande du chef de projet PTE) : commentaires des jalons GE-Invest des projets du
        sous-site, réunis par le classeur lui-même (formule sur GEI_Projets et GEI_Jalons). Ils serviront à
        dire le besoin de surfaces de relais pendant les travaux. Un classeur sans cette colonne : null. */
     var jRelais = col(idx, ['Surfaces de relais (GEI)']);
+    /* Colonnes facultatives (11.12.2026, audit des données) : contacts du sous-site (Archibus et saisie) et état du
+       bâtiment tiré d'ImmOBA (production de chaleur, fenêtres, embrasures). Absentes : null, rien d'autre ne change. */
+    var CB = {
+      gerTech: col(idx, ['Gérant technique_AB', 'Gérant technique']), gerAdmin: col(idx, ['Gérant administratif_AB', 'Gérant administratif']),
+      ste: col(idx, ['Contact STE']),
+      anneeCh: col(idx, ['Chauffage année production']), etatCh: col(idx, ['Chauffage état production']),
+      embNc: col(idx, ['Embrasures non conformes [m2]']), embSurf: col(idx, ['Embrasures surface [m2]']),
+      vitrage: col(idx, ['Vitrage type']), fenetres: col(idx, ['Fenêtres état'])
+    };
     /* Colonne facultative (26.10.2026) : coefficient de vétusté Stratus, pour le type d'intervention T1-T4. */
     var jCoeff = col(idx, ['Coeff Stratus 2025 Décembre', 'Coeff Stratus']);
     /* Colonnes facultatives (07.11.2026, séance 2 de l'audit du 03.11, module PTE_INDICATEURS) : montant estimé
@@ -2877,6 +2982,9 @@ var PTE_CONTRAT = (function () {
     /* Consommation par site, indexée par SITES NUM */
     var mesures = {}, idxC = entetes(rowsC || []), jNum = col(idxC, ['SITES NUM']), jNomS = col(idxC, ['NOM SITE']),
         jPer = col(idxC, ['Périmètre SME']), jSurf = col(idxC, ['Surface de calcul']),
+        /* 11.12.2026 (audit des données) : planification du réseau thermique structurant (RTS) et des chaufferies, par site */
+        jRtsIo = col(idxC, ['RTS in / out']), jRtsPl = col(idxC, ['Planning RTS']), jRtsSol = col(idxC, ['Solution chauffage']),
+        jRtsCh = col(idxC, ['Planning Chaufferie']), jRtsRac = col(idxC, ['Date raccordement']),
         jTh = A ? col(idxC, ['ThTOT' + A]) : null, jEl = A ? col(idxC, ['ELEC' + A]) : null,
         jEa = A ? col(idxC, ['EAU' + A]) : null, jCo = A ? col(idxC, ['CO2 Scope 1+2 ' + A, 'CO2Scope1+2' + A]) : null;
     var i, r, s;
@@ -2885,6 +2993,7 @@ var PTE_CONTRAT = (function () {
       s = numSite(cell(r, jNum)); if (!s) continue;
       mesures[s] = {
         nom: txt(cell(r, jNomS)), perimetreSme: txt(cell(r, jPer)), surfaceCalcul: num(cell(r, jSurf)),
+        rts: rtsDe(cell(r, jRtsIo), cell(r, jRtsPl), cell(r, jRtsSol), cell(r, jRtsCh), cell(r, jRtsRac)),
         thtot: num(cell(r, jTh)), elec: num(cell(r, jEl)), eau: num(cell(r, jEa)), co2: num(cell(r, jCo))
       };
     }
@@ -2941,6 +3050,8 @@ var PTE_CONTRAT = (function () {
       v = jEstimImmoba == null ? null : num(cell(r, jEstimImmoba)); ss.estimImmoba = (v != null && v > 0) ? v : null;
       ss.auditCecb = jAuditCecb == null ? null : txt(cell(r, jAuditCecb));
       ss.diagPolluants = jDiagPoll == null ? null : txt(cell(r, jDiagPoll));
+      ss.contacts = contactsDe(cell(r, CB.gerTech), cell(r, CB.gerAdmin), cell(r, CB.ste));
+      ss.batiment = batimentDe(cell(r, CB.anneeCh), cell(r, CB.etatCh), cell(r, CB.embNc), cell(r, CB.embSurf), cell(r, CB.vitrage), cell(r, CB.fenetres));
       /* D5 : CO2 projeté [kg/m2.an] */
       ss.co2Projete = num(cell(r, C.co2Proj));
       ss.idcProjete = num(cell(r, C.idcProj));
@@ -2969,6 +3080,7 @@ var PTE_CONTRAT = (function () {
       var m = mesures[site.num] || null, j, x, part;
       site.siteMesure = !!m;
       site.perimetreSme = m ? m.perimetreSme : null;
+      site.rts = m ? m.rts : null;
       site.brut = m ? { thtot: m.thtot, elec: m.elec, eau: m.eau, co2: m.co2, surfaceCalcul: m.surfaceCalcul, nom: m.nom } : null;
       if (m) parc.nbSitesMesures++; else parc.nbSitesAbsents++;
       site.sre = site.sre > 0 ? round(site.sre, 3) : null;
@@ -3008,7 +3120,7 @@ var PTE_CONTRAT = (function () {
         if (x.gainEauEstime != null) { agg.gainEau += x.gainEauEstime; agg.nGainEau++; parc.gainEauEstime += x.gainEauEstime; parc.nbGainEauEstime++; }
         /* D5 : vrai gain CO2 (t/an) = émissions du sous-site − CO2 projeté × SRE ; vide si l'un des deux manque */
         x.gainCo2T = (x.co2.val != null && x.co2Projete != null && x.sre != null) ? round((x.co2.val - x.co2Projete * x.sre) / 1000, 3) : null;
-        x.perimetreSme = site.perimetreSme; x.siteMesure = site.siteMesure;
+        x.perimetreSme = site.perimetreSme; x.siteMesure = site.siteMesure; x.rts = site.rts || null;
         /* parc (D1 : Σ SRE de Plan_PTE) */
         if (x.sre != null) parc.sre += x.sre;
         if (x.chaleur.val != null) { parc.chaleur += x.chaleur.val; if (x.chaleur.source === 'estimé') { parc.chaleurEstimee += x.chaleur.val; parc.nbEstimes++; } else parc.chaleurMesuree += x.chaleur.val; }
@@ -3154,6 +3266,8 @@ var PTE_CONTRAT = (function () {
            empreinte: empreinte, comparer: comparer,
            calcTI: calcTI, classeIDC: classeIDC, classeVetuste: classeVetuste, TI_SEUILS: TI_SEUILS, TI_LABELS: TI_LABELS,
            apportProjets: apportProjets, phaseApport: phaseApport, anneeDate: anneeDate, PHASES_APPORT: PHASES_APPORT,
+           coherenceChaleur: coherenceChaleur, classeRts: classeRts, AGE_FIN_DE_VIE: AGE_FIN_DE_VIE, puissanceEstimee: puissanceEstimee,
+           SEUIL_CAD_KW: SEUIL_CAD_KW, ANNEE_PRODUCTION_RECENTE: ANNEE_PRODUCTION_RECENTE, ANNEE_REMPLACEMENT_RECENTE: ANNEE_REMPLACEMENT_RECENTE,
            version: '2026-11-05' };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PTE_CONTRAT;
@@ -3911,6 +4025,8 @@ var PTE_COMMUN = (function () {
      plus ancienne des vingt sort ; l'historique complet est dans 00_Contexte/Versioning_PTE.md,
      ce que dit le pied de la fenêtre. Une entrée ne sort qu'une fois écrite dans ce journal. */
   var VERSIONS = [
+    {"date": "11.12.2026", "objet": "accueil", "version": "v1.49", "titre": "Fiche : chaleur, enveloppe et contacts", "points": ["Fiche du sous-site (Prioriser, Suivre, simulation) : nouvelle section « Chaleur, enveloppe et contacts » — réseau thermique du site (raccordé, raccordable, hors zone), solution de chauffage, planning de la chaufferie, date de raccordement, contacts (gérants, STE).", "Âge et état de la production de chaleur, fenêtres et embrasures non conformes : affichés dès que les colonnes ImmOBA correspondantes sont ajoutées à Plan_PTE.", "Points d’attention : substitution à définir (proposition d’après le réseau), réseau prévu hors zone, pompe à chaleur sur un site raccordé, chauffage fossile maintenu sur un site raccordable, production fossile de 25 ans et plus sans substitution.", "Règles : une production de chaleur posée après 2020 n’est pas à remplacer avant 2037 (substitution attendue « == ») ; sous 50 kW estimés, aucun raccordement au réseau n’est proposé."]},
+    {"date": "11.12.2026", "objet": "priorisation", "version": "v2.65", "titre": "Alertes : chaleur et réseau thermique", "points": ["Données › Alertes, sous-site par sous-site : la substitution prévue est comparée au réseau thermique du site (feuille Consommation par site) et, dès qu’elle est dans le classeur, à l’âge de la production de chaleur.", "Même règle que la fiche ; les classements ne changent pas."]},
     {"date": "10.12.2026", "objet": "revue", "version": "v0.82", "titre": "Liste des livrables GE-Invest retirée", "points": ["La feuille GEI_Livrables n’est plus lue : fiche projet sans la carte « Livrables » (les jalons prennent toute la largeur), import sans avertissement quand elle manque.", "Le sémaphore « Livrables » des projets ne change pas : il vient de la colonne « Conformité des livrables » de GEI_Projets.", "Démonstration OCBA : classeur fictif sans feuille GEI_Livrables."]},
     {"date": "10.12.2026", "objet": "priorisation", "version": "v2.64", "titre": "CO₂ et renouvelable : un lot chaufferie à 0 n’est pas une case vide", "points": ["CO₂ et renouvelable : un sous-site présent dans ImmOBA sans travail de chaufferie (lot à 0) est classé « sans coût », après les lignes chiffrées, par gain décroissant ; seul un sous-site absent d’ImmOBA garde le montant complet. Même règle que l’électricité et l’eau (v2.63)."]},
     {"date": "10.12.2026", "objet": "priorisation", "version": "v2.63", "titre": "Un lot à 0 n’est pas une case vide", "points": ["Électricité et eau : un sous-site présent dans ImmOBA sans travail pour l’objectif (lot à 0) est classé « sans coût », au lieu de recevoir le montant complet de la rénovation ; seul un sous-site absent d’ImmOBA garde ce montant.", "Électricité : les lignes sans coût suivent les lignes chiffrées, par gain décroissant.", "Photovoltaïque : la colonne « Coût lot photovoltaïque [CHF] » est lue ; le montant affiché est celui des travaux PV d’ImmOBA. Le classement reste à la puissance : ces montants comptent encore souvent la toiture refaite avec l’installation.", "Données › Anomalies : un lot à 0 n’est plus signalé comme donnée invalide."]},
@@ -3928,8 +4044,6 @@ var PTE_COMMUN = (function () {
     {"date": "03.12.2026", "objet": "revue", "version": "v0.78", "titre": "Risques sur 16, colonnes exclusives", "points": ["Score des risques sur l’échelle 1 à 16 de GE-Invest (« Sévérité du risque », sinon probabilité × impact) ; orange dès 4, rouge dès 9.", "Sémaphore Risques : aucun risque enregistré → non renseigné, sans effet sur le global ; aucun ouvert mais au moins un fermé → vert.", "Portefeuille, tableau des projets : Sémaphores, Suivi et Finances s’affichent un groupe à la fois.", "Matrice probabilité × impact et radar par catégorie (Portefeuille) ; gains sans Thermique, natures 02, 05 et Embrasures lues sur le CO₂."]},
     {"date": "25.11.2026", "objet": "revue", "version": "v0.77", "titre": "Tâches du projet", "points": ["Fiche projet : bouton « Tâches du projet » (nombre de tâches ouvertes) ; il ouvre le panneau « Tâches » sur ce projet, et une nouvelle tâche le reprend."]},
     {"date": "25.11.2026", "objet": "accueil", "version": "v1.43", "titre": "Tâches", "points": ["Bouton « Tâches » dans l’en-tête de chaque vue : mes tâches, celles que j’ai créées, toutes ; en liste groupée par échéance ou en Kanban (glisser une carte change son statut).", "Fiche commune d’un sous-site : bouton « Tâches du sous-site ».", "Une tâche a un responsable, une échéance, un statut, et vise un projet ou un sous-site (repris du fil d’Ariane) ; fil de commentaires par tâche.", "Pastille : mes tâches en retard, dues dans 7 jours ou nouvellement confiées ; serveur injoignable : dernière liste en lecture seule, exportable en Excel."]},
-    {"date": "23.11.2026", "objet": "accueil", "version": "v1.42", "titre": "Classeur reçu du serveur", "points": ["Panneau « Données » : source du classeur au choix, le fichier déposé dans ce navigateur ou le classeur publié sur le serveur.", "Un consolidateur publie le classeur sur le serveur ; les autres postes le reçoivent à l’ouverture, lu par le même code (même classement).", "Serveur injoignable : la copie reçue reste en service et la page le dit ; un dépôt à la main repasse sur « ce navigateur »."]},
-    {"date": "20.11.2026", "objet": "priorisation", "version": "v2.59", "titre": "Montants : repli sur Estim PTE", "points": ["Avec Estim ImmOBA, un sous-site sans montant ImmOBA prend son Estim PTE s’il en a un (règle du 16.11.2026) ; le montant est marqué « PTE » dans les tableaux, la fiche et l’export.", "Classeur du 18.11 : 47 montants repris ; sous-sites classés à au moins un objectif 264 → 292 ; sous-sites avec CECB+ sans contribution chiffrée 54 → 26."]},
     {"date": "19.11.2026", "objet": "simulation", "version": "v3.30", "titre": "Durée de vie : 25 ans", "points": ["Coût du kWh économisé calculé sur 25 ans (au lieu de 40), comme Prioriser."]}
   ];
   /* 16.11.2026 (chef de projet PTE) : noms des vues de la page unique ; le Trombinoscope, projet indépendant, sort de cet historique */
@@ -10621,8 +10735,50 @@ var PTE_FICHE = (function (C, T) {
       '.ptf-x:hover{background:var(--ep-accent-bg,#005F73);color:#fff}.ptf-x:focus-visible{outline:2px solid var(--ep-accent,#005F73);outline-offset:2px}' +
       '.ptf-note{white-space:pre-wrap;font-size:13px;margin:0}.ptf-vide{color:var(--ep-ink3,#6b7280);font-size:12.5px}' +
       '.ptf a.ptf-lien{color:inherit;text-decoration:none}.ptf a.ptf-lien:hover b{text-decoration:underline}.ptf-plus{display:block;width:100%;flex:1 1 100%}.ptf-plus>summary{cursor:pointer;font-weight:600;font-size:13px;margin:6px 0}' +
+      '.ptf-al{margin:0 0 10px;padding-left:18px;font-size:12.5px}.ptf-al li{margin:2px 0}.ptf-al li.ptf-al-o::marker{color:#B58900}.ptf-al li.ptf-al-n::marker{color:var(--ep-ink3,#6b7280)}' +
       '@media (max-width:640px){.ptf{padding:12px}.ptf table{display:block;overflow-x:auto}}';
     document.head.appendChild(s);
+  }
+  /* Chaleur, enveloppe et contacts (11.12.2026, audit des données) : réseau thermique du site (feuille Consommation par
+     site), état de la production de chaleur, des fenêtres et des embrasures (ImmOBA, via Plan_PTE), contacts du
+     sous-site (Archibus et saisie). Rien d'affiché pour une donnée absente ; la section disparaît si tout manque.
+     Dans Prioriser (o.detail), la substitution est déjà dans « Chaleur et travaux » : elle n'est pas répétée. */
+  var RTS_CLASSE = { raccorde: 'raccordé', zone: 'raccordable', hors: 'hors zone' };
+  function chaleurBatiment(x, o) {
+    if (!x) return '';
+    var r = x.rts || null, b = x.batiment || null, c = x.contacts || null, ag = x.agent || {}, cases = [], an = new Date().getFullYear();
+    if (r) {
+      var cl = r.classe ? RTS_CLASSE[r.classe] : null;
+      if (r.planning || cl) cases.push(['Réseau thermique (site)', esc(cl ? cl[0].toUpperCase() + cl.slice(1) : '—') + (r.planning && (!cl || r.planning.toLowerCase() !== cl) ? '<div class="ptf-k">' + esc(r.planning) + '</div>' : ''),
+        'Planification du réseau thermique structurant (RTS) pour le site, feuille Consommation par site.' + (r.inout ? ' RTS in / out : ' + r.inout + '.' : '')]);
+      if (r.solution) cases.push(['Solution de chauffage (site)', esc(r.solution), 'Solution de chauffage retenue pour le site (réseau ou autonome), feuille Consommation par site.']);
+      if (r.chaufferie) cases.push(['Planning chaufferie', esc(r.chaufferie), 'Échéance prévue pour la chaufferie du site, feuille Consommation par site.']);
+      if (r.raccordement) cases.push(['Raccordement', esc(r.raccordement), 'Date de raccordement au réseau thermique, feuille Consommation par site.']);
+    }
+    if (!o.detail && ag.substitution) cases.push(['Substitution prévue', esc(ag.substitution), 'Chauffage de substitution prévu (colonne de Plan_PTE) : « == » = le même agent qu’aujourd’hui, « ??? » = à définir.']);
+    if (b) {
+      if (b.anneeChauffage != null || b.etatChauffage) cases.push(['Production de chaleur', (b.anneeChauffage != null ? esc(b.anneeChauffage) + ' <span class="ptf-k">(' + (an - b.anneeChauffage) + ' ans)</span>' : '—') + (b.etatChauffage ? '<div class="ptf-k">' + esc(b.etatChauffage) + '</div>' : ''),
+        'Année et état de la production de chaleur (ImmOBA). Une chaudière dure en général 20 à 25 ans.']);
+      if (b.vitrage || b.fenetres) cases.push(['Fenêtres', esc(b.vitrage || '—') + (b.fenetres ? '<div class="ptf-k">' + esc(b.fenetres) + '</div>' : ''), 'Type de vitrage et état des fenêtres (ImmOBA).']);
+      if (b.embNonConformes != null) cases.push(['Embrasures non conformes', nf(b.embNonConformes) + ' m²' + (b.embSurface != null ? ' <span class="ptf-k">sur ' + nf(b.embSurface) + ' m²</span>' : ''), 'Surface d’embrasures non conformes (ImmOBA) : base du programme Embrasures.']);
+    }
+    var al = (typeof PTE_CONTRAT !== 'undefined' && PTE_CONTRAT && PTE_CONTRAT.coherenceChaleur)
+      ? PTE_CONTRAT.coherenceChaleur({ substitution: ag.substitution, agent: ag.cible || ag.sitg || ag.principal, rts: r, batiment: b,
+          puissance: PTE_CONTRAT.puissanceEstimee ? PTE_CONTRAT.puissanceEstimee(x.chaleur && x.chaleur.val) : null }).alertes : [];
+    var ct = '';
+    if (c) {
+      var mail = function (t) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(t) ? '<a href="mailto:' + esc(t) + '">' + esc(t) + '</a>' : esc(t); };
+      ct = '<p class="ptf-note" style="margin:0 0 4px">' + [
+        c.gerantTechnique ? '<span class="ptf-k">Gérant technique :</span> ' + esc(c.gerantTechnique) : null,
+        c.gerantAdministratif ? '<span class="ptf-k">Gérant administratif :</span> ' + esc(c.gerantAdministratif) : null,
+        c.ste ? '<span class="ptf-k" title="Contact du service technique d’exploitation (colonne Contact STE de Plan_PTE)">Contact STE :</span> ' + c.ste.map(mail).join(' · ') : null
+      ].filter(Boolean).join('<br>') + '</p>';
+    }
+    if (!cases.length && !ct && !al.length) return '';
+    return '<h4>Chaleur, enveloppe et contacts</h4>' +
+      (cases.length ? '<div class="ptf-g">' + cases.map(function (k) { return '<div title="' + esc(k[2]) + '"><div class="ptf-k">' + k[0] + '</div><div class="ptf-v">' + k[1] + '</div></div>'; }).join('') + '</div>' : '') +
+      (al.length ? '<ul class="ptf-al">' + al.map(function (a) { return '<li class="ptf-al-' + (a.niveau === 'attention' ? 'o' : 'n') + '">' + esc(a.texte) + '</li>'; }).join('') + '</ul>' : '') +
+      ct;
   }
   function lj(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function rendre(hote, src, num, o) {
@@ -10657,6 +10813,7 @@ var PTE_FICHE = (function (C, T) {
     } else h +=
       '<p class="ptf-sous">' + esc(['Site ' + (ss.site || '—'), pf, ss.pol || null, ss.aff || null].concat(plans).filter(Boolean).join(' · ')) + '</p>' +
       '<div class="ptf-g">' + cases.map(function (c) { return '<div' + (c[2] ? ' title="' + esc(c[2]) + '"' : '') + '><div class="ptf-k">' + c[0] + '</div><div class="ptf-v">' + c[1] + '</div></div>'; }).join('') + '</div>';
+    h += chaleurBatiment(Rss, o);
     /* projets en cours : sémaphores GE-Invest, finances, prochain jalon */
     var pp = (B.projets || []).filter(function (p) { return String(p.sousSite) === String(num); });
     h += '<h4>Projets GE-Invest (' + pp.length + ')</h4>';
@@ -12226,7 +12383,7 @@ diffèrent. Les graphiques de trajectoire du CO₂, de l'électricité et de l'e
 <table class="m-feas-tbl"><thead><tr><th>Ce que l'outil affiche</th><th>Colonne ou onglet source</th></tr></thead><tbody>
 <tr><td>Surface de référence</td><td><code>SRE</code> de <code>Plan_PTE</code>, nombre &gt; 0 tel quel ; la SRE du parc est la somme de cette colonne (contrat de données, D1). <b>Électricité et eau</b> (07.11.2026, décision D2) : l'intensité se calcule sur la <b>SRE mesurée</b>, celle des sous-sites dont la consommation de l'année est connue et non nulle (un 0 est un trou de données, pas un bâtiment sobre) ; la cible 2030 aussi ; la couverture est écrite sur la tuile (« sur 82 % de la SRE »). <b>CO₂</b> : SRE totale, car un sous-site sans agent fossile émet réellement 0. Chaleur : SRE totale, la chaleur manquante étant estimée (SRE × IDC) — plus la « Surface de calcul »</td></tr>
 <tr><td>Chaleur, électricité, eau, CO₂ de l'année</td><td>chaleur = <code>ThTOT{année}</code> du site (<code>Consommation par site</code>) ventilée au sous-site au prorata SRE, marquée « mesuré » ; à défaut SRE × IDC, marquée « estimé » ; électricité, eau, CO₂ = <code>ELEC / EAU / CO2 Scope 1+2 {année}</code> du site (<code>Consommation par site</code>), ventilés de la même façon. Année = cellule <code>Année des mesures</code> de <code>Objectifs PTE</code> (repli : dernière année fiable)</td></tr>
-<tr><td>Gain d'eau (classement Eau)</td><td><code>Gain Eau estimé [m3/an]</code> de <code>Plan_PTE</code> : gain estimé par l'audit eau (fichier <code>Tableau_suivi_conso_O</code>, requête <code>Gains_Eau_O</code>), gain du site ventilé au sous-site au prorata SRE ; à défaut <code>Gain Eau simulé [m3/an]</code></td></tr>
+<tr><td>Gain d'eau (classement Eau)</td><td><code>Gain Eau estimé [m3/an]</code> de <code>Plan_PTE</code> : gain estimé par l'audit eau (suivi CECB+, colonne « Economie d'eau projetées », requête <code>Gains_Eau_O</code>), gain du site ventilé au sous-site au prorata SRE ; à défaut <code>Gain Eau simulé [m3/an]</code></td></tr>
 <tr><td>Carte : projets et surfaces de relais</td><td>Projets : <code>GEI_Projets</code>, rattachés au sous-site par les chiffres 7 à 12 de <code>Objet (actif)</code> (numéro, statut, nom). Commentaires des jalons : <code>Surfaces de relais (GEI)</code> de <code>Plan_PTE</code>, formule sur <code>GEI_Jalons</code> (« libellé du jalon : commentaire », séparés par « | »)</td></tr>
 <tr><td>IDC actuel / projeté</td><td><code>IDC [kWh]</code> / <code>IDC projeté [kWh]</code> (variante CECB+ retenue)</td></tr>
 <tr><td>Variante CECB+</td><td><code>Audit CECB+</code> (var_A, var_B, var_C)</td></tr>
@@ -12322,7 +12479,7 @@ diffèrent. Les graphiques de trajectoire du CO₂, de l'électricité et de l'e
 <p class="mini">Un bâtiment peut contribuer à plusieurs objectifs à la fois — CO₂ et IDC quand la chaleur consommée baisse, renouvelable en plus quand l'agent change. Son coût n'est compté <b>qu'une seule fois</b>, celui du référentiel actif : rien ne s'ajoute par objectif. C'est la règle validée le 11 août 2026, reprise à l'identique de <code>Classements_Objectifs_PTE.xlsx</code>.</p>
 
 <h4 class="sub">3. Quatre objectifs classés par coût, deux niveaux de fiabilité</h4>
-<p class="mini">CO₂ et renouvelable d'une part, électricité et eau d'autre part ne reposent pas sur la même qualité de donnée. CO₂ et renouvelable viennent du calcul CECB+ complet (IDC actuel et projeté, agent avant/après). Électricité et eau n'ont pas cette donnée. L'électricité se calcule depuis la consommation projetée (chiffrage MDS) quand elle existe ; à défaut, la contribution est un héritage de l'ancienne méthode par familles (<code>Gain Électricité (Max)</code>), jamais recalculée depuis un audit CECB+. L'eau s'appuie depuis le 29.09.2026 sur le gain <b>estimé par l'audit eau</b> (fichier <code>Tableau_suivi_conso_O</code> : un gain par site, ventilé au prorata de la SRE) ; à défaut sur un gain simulé, puis sur l'ancienne colonne héritée. Ces gains d'eau n'ont pas de coût propre : le classement Eau se trie sur le volume économisé, comme le photovoltaïque. Détail : <code>Liste_Donnees_PTE.md</code>.</p>
+<p class="mini">CO₂ et renouvelable d'une part, électricité et eau d'autre part ne reposent pas sur la même qualité de donnée. CO₂ et renouvelable viennent du calcul CECB+ complet (IDC actuel et projeté, agent avant/après). Électricité et eau n'ont pas cette donnée. L'électricité se calcule depuis la consommation projetée (chiffrage MDS) quand elle existe ; à défaut, la contribution est un héritage de l'ancienne méthode par familles (<code>Gain Électricité (Max)</code>), jamais recalculée depuis un audit CECB+. L'eau s'appuie depuis le 29.09.2026 sur le gain <b>estimé par l'audit eau</b> (suivi CECB+, colonne « Economie d'eau projetées » : un gain par site, ventilé au prorata de la SRE) ; à défaut sur un gain simulé, puis sur l'ancienne colonne héritée. Ces gains d'eau n'ont pas de coût propre : le classement Eau se trie sur le volume économisé, comme le photovoltaïque. Détail : <code>Liste_Donnees_PTE.md</code>.</p>
 
 <h4 class="sub">4. Les objectifs sont exprimés en intensité</h4>
 <p class="mini">La base 2005 n'est pas comparable au parc actuel en valeur absolue : le périmètre a bougé en vingt ans. L'outil lit donc chaque objectif au m² (ligne « Mesuré » du panneau de la Vue d'ensemble, chiffres du classeur chargé) et retient pour l'IDC le seuil <b>&lt; 350 MJ/m²·an</b> (97,2 kWh/m²·an), qui figure au même référentiel d'objectifs 2030, qui est exprimé en intensité, et qui est mesurable chaque année. La surface qui divise est la somme des <code>SRE</code> de <code>Plan_PTE</code> (contrat de données, D1) : la cible d'intensité en kWh/an en dépend directement, et elle a changé le 20.09.2026 avec cette règle.</p>
@@ -12416,7 +12573,9 @@ function appliquerContrat(list){
        projets GE-Invest (18.10.2026) : ils ne se lisent plus dans Plan_PTE. */
     s.rp=x.rpf||'';s.rpSource=x.rpSource||null;s.engage=!!x.engage;
     s.nbProjets=(x.projets||[]).length;s.projets=x.projets||[];s.relais=x.relais==null?null:x.relais;
-    s.co2Proj=x.co2Projete;s.gainCo2T=x.gainCo2T;s.gainEauEst=x.gainEauEstime;s.perimetreSme=x.perimetreSme;s.siteMesure=!!x.siteMesure});
+    s.co2Proj=x.co2Projete;s.gainCo2T=x.gainCo2T;s.gainEauEst=x.gainEauEstime;s.perimetreSme=x.perimetreSme;s.siteMesure=!!x.siteMesure;
+    /* 11.12.2026 (audit des données) : réseau thermique du site et état du bâtiment, pour les contrôles de cohérence */
+    s.rts=x.rts||null;s.batiment=x.batiment||null});
   return n}
 /* Facteur CO₂ courant d'un sous-site, selon le contrat (null = à renseigner). */
 function facteurContrat(s){
@@ -14118,8 +14277,9 @@ function buildContributionsObj(sites,coFactors){
     }
     /* ── EAU (29.09.2026, demande du chef de projet PTE) ─────────────────────────────
        Source retenue, dans cet ordre : le gain ESTIMÉ par l'audit eau
-       (colonne « Gain Eau estimé [m3/an] » : fichier Tableau_suivi_conso_O,
-       gain du site ventilé au prorata de la SRE par le classeur), puis le
+       (colonne « Gain Eau estimé [m3/an] » : suivi CECB+, colonne « Economie d'eau
+       projetées » — fichier Tableau_suivi_conso_O jusqu'au 11.12.2026 —, gain du site
+       ventilé au prorata de la SRE par le classeur), puis le
        gain SIMULÉ par l'outil de simulation, puis l'ancienne colonne
        héritée. Le montant du référentiel n'est PAS exigé : il finance la
        rénovation, pas un compteur ni une robinetterie. Le classement Eau se
@@ -14541,6 +14701,9 @@ if((s.coeff||0)>=.92&&s.sc.t!=null&&s.sc.t>=75)al.push({t:'warn',s,m:'Coefficien
 if(!co2Known(s)&&isFos(s.ht))al.push({t:'warn',s,m:'Émissions de CO₂ non renseignées — critère estimé d’après le type de chauffage seul'});
 
 if(s.sc.t==null)al.push({t:'err',s,m:'Non classé — données de base manquantes : '+s.sc.miss.join(', ')});
+/* 11.12.2026 (audit des données) : substitution prévue contre le réseau thermique du site et l'âge de la production
+   de chaleur (règle commune PTE_CONTRAT.coherenceChaleur, la même que la fiche) ; seuls les points « à vérifier » */
+if(s.contrat&&typeof PTE_CONTRAT!=='undefined'&&PTE_CONTRAT.coherenceChaleur)PTE_CONTRAT.coherenceChaleur({substitution:s.hsub,agent:s.agentCible||s.agentSitg||s.agentPrincipal,rts:s.rts,batiment:s.batiment,puissance:puissanceEst(s)}).alertes.forEach(function(a){if(a.niveau==='attention')al.push({t:'warn',s,m:a.texte.replace(/[<>&]/g,' ')})});
 if(subAgent(s)==='cad'&&puissanceEst(s)!=null&&!cadObligatoire(s))al.push({t:'warn',s,m:'Raccordement au réseau prévu, mais puissance estimée à '+Math.round(puissanceEst(s))+' kW — sous le seuil d’obligation de 50 kW. Vérifier la pertinence économique (abonnement, puissance souscrite) et la puissance réelle en chaufferie.'});
 });
 var _fe=elecFactor();
@@ -15550,7 +15713,7 @@ const SRC_CONTRIB={
   th  :'Calculé : SRE × (IDC [kWh] − IDC projeté [kWh]), la variante CECB+ retenue étant celle de la colonne « Audit CECB+ ».',
   ren :'Calculé : consommation thermique du sous-site (SRE × IDC), créditée lorsque « Chauffage Type Energie » est fossile et « Chauffage de subsitution prévu » ne l\'est pas. PAC+Gaz compte pour sa part conventionnelle.',
   elec:'Calculé : électricité de l\'année des mesures (feuille « Consommation par site », ventilée au prorata de la SRE) moins « Conso élec projetée [kWh/an] ». Un résultat négatif est une hausse — l\'électricité d\'une PAC, d\'un CAD ou d\'une chaudière à bois comprise dans la projection.',
-  eau :'Colonne « Gain Eau estimé [m3/an] » : gain estimé par l\'audit eau (fichier Tableau_suivi_conso_O), gain du site ventilé au prorata de la SRE. À défaut, « Gain Eau simulé [m3/an] » (outil de simulation), puis l\'ancienne « Gain Eau (Max) - m3 ».',
+  eau :'Colonne « Gain Eau estimé [m3/an] » : gain estimé par l\'audit eau (suivi CECB+, colonne « Economie d\'eau projetées »), additionné par site et ventilé au prorata de la SRE. À défaut, « Gain Eau simulé [m3/an] » (outil de simulation), puis l\'ancienne « Gain Eau (Max) - m3 ».',
   idc :'Calculé : SRE × (IDC [kWh] − cible 2030). Seuls les sous-sites dont l\'IDC dépasse le seuil figurent à ce classement ; les autres n\'ont rien à résorber.',
   pv  :'Colonne « Futur projet PV - puissance estimée (kWc) ».',
   veg :'Colonne « Surface végétalisée ajoutée (m2) ».'};
@@ -15814,7 +15977,7 @@ function renR(){
         :key==='idc'
         ?'Trié par <b>chaleur en trop décroissante</b> — SRE × (IDC − '+objFmtNum(pCible30(),1)+') — du sous-site le plus loin du seuil au plus près. Sans coût : aucune colonne du classeur n’isole ce que coûte le passage sous le seuil. Les <b>'+nR+'</b> sous-sites listés sont tous au-dessus du seuil, il n’y a donc pas de rang de franchissement ; la colonne cumulée dit quelle part de l’excédent du parc (<b>'+objFmtNum(gap,0)+' kWh/an</b>) les premiers rangs portent. <span title="La tuile de la Vue d’ensemble affiche la moyenne du parc pondérée par la SRE, qui peut être sous la cible alors que ces sous-sites la dépassent : le parc et le seuil ne se lisent pas au même niveau." style="border-bottom:1px dotted currentColor;cursor:help">Pourquoi la tuile peut être verte</span>. Les deux dernières colonnes chiffrées portent ici l’<b>IDC du dernier relevé</b> et l’<b>IDC projeté</b> : sur ce classement, le montant et le coût unitaire ne trient rien, ils leur ont cédé la place. '
         :key==='eau'
-        ?'Trié par <b>volume économisé décroissant</b> (classement d’intention). Le gain vient de l’audit eau (fichier <code>Tableau_suivi_conso_O</code>) : un gain par site, ventilé au prorata de la SRE, sans coût propre des mesures. Montant affiché, sans effet sur le tri : les travaux d’eau d’ImmOBA (colonne « Coût lot eau [CHF] ») ; <i>sans coût</i> quand ImmOBA n’en prévoit aucun ('+nSC+' sous-site(s)) ; le montant complet seulement pour un sous-site absent d’ImmOBA. Écart résiduel à combler : '+objFmtNum(gap,0)+' m³/an. '
+        ?'Trié par <b>volume économisé décroissant</b> (classement d’intention). Le gain vient de l’audit eau (suivi CECB+, colonne « Economie d’eau projetées ») : un gain par site, ventilé au prorata de la SRE, sans coût propre des mesures. Montant affiché, sans effet sur le tri : les travaux d’eau d’ImmOBA (colonne « Coût lot eau [CHF] ») ; <i>sans coût</i> quand ImmOBA n’en prévoit aucun ('+nSC+' sous-site(s)) ; le montant complet seulement pour un sous-site absent d’ImmOBA. Écart résiduel à combler : '+objFmtNum(gap,0)+' m³/an. '
         :key==='pv'
         ?(PV_AU_COUT
           ?'Trié par <b>CHF par kWc installé</b> croissant : les travaux photovoltaïques d’ImmOBA (colonne « Coût lot photovoltaïque [CHF] ») divisés par la puissance du projet. '+(nSC?('Les <b>'+nSC+'</b> projet(s) <i>sans coût</i> — aucun montant PV dans ImmOBA — suivent, par puissance décroissante. '):'')
@@ -20221,8 +20384,8 @@ body.night :where(#vue-revue,.pte-rv) img,body.night :where(#vue-revue,.pte-rv) 
   //   - gain_kwh_el  : « Gain Elec projeté [kWh/an] », directe (colonne
   //     présente mais vide sur tous les sous-sites du classeur inspecté —
   //     restera null tant qu'elle n'est pas renseignée).
-  //   - gain_m3_eau  : « Gain Eau estimé [m3/an] » (audit eau, fichier
-  //     Tableau_suivi_conso_O, gain du site ventilé au prorata de la SRE —
+  //   - gain_m3_eau  : « Gain Eau estimé [m3/an] » (audit eau, suivi CECB+
+  //     depuis le 11.12.2026 — avant : Tableau_suivi_conso_O —, gain du site ventilé au prorata de la SRE —
   //     29.09.2026) ; à défaut « Gain Eau simulé [m3/an] », directe. La
   //     source retenue est dite dans gain_m3_eau_source (estimé / simulé).
   //   - pv_kwc       : « Futur projet PV - puissance estimée (kWc) »,
@@ -31037,7 +31200,7 @@ else window.PTE_SIM = {
 <!-- pied de page unique, sous toutes les vues -->
 <footer class="foot">
   <span>Office cantonal des bâtiments · Programme de transition écologique · loi 13210</span>
-  <span>Pilotage PTE · <a href="#" data-pte-versions="accueil" title="Historique des versions">v1.48 · 07.12.2026</a></span>
+  <span>Pilotage PTE · <a href="#" data-pte-versions="accueil" title="Historique des versions">v1.49 · 11.12.2026</a></span>
 </footer>
 <!-- PTE-DEMO:classeur — classeur FICTIF 00_Design-System/demo/Demo_OCBA.xlsx (generer-demo-ocba.py), recopié par build/integrer-modules.py ; données, jamais exécutées -->
 <script type="application/octet-stream" id="pte-demo-classeur">
